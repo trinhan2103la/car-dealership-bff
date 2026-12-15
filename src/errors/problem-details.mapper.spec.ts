@@ -224,4 +224,27 @@ describe('toProblemDetails', () => {
       toProblemDetails(abp(422, { data: { items: [] } }), CID).items,
     ).toBeUndefined();
   });
+
+  it('422 Showroom còn lịch lái thử: giữ upcomingTestDriveCount (số nguyên >= 0), bỏ giá trị lạ', () => {
+    const blocked = toProblemDetails(
+      abp(422, {
+        code: 'Showroom:HasUpcomingTestDrives',
+        data: { upcomingTestDriveCount: 3 },
+      }),
+      CID,
+    );
+    expect(blocked.code).toBe('Showroom:HasUpcomingTestDrives');
+    expect(blocked.upcomingTestDriveCount).toBe(3);
+    for (const bad of [-1, 1.5, '3', null, undefined]) {
+      expect(
+        toProblemDetails(abp(422, { data: { upcomingTestDriveCount: bad } }), CID)
+          .upcomingTestDriveCount,
+      ).toBeUndefined();
+    }
+    // Chỉ 422 mới mang số này.
+    expect(
+      toProblemDetails(abp(409, { data: { upcomingTestDriveCount: 3 } }), CID)
+        .upcomingTestDriveCount,
+    ).toBeUndefined();
+  });
 });

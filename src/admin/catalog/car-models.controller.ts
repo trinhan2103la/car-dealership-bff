@@ -14,6 +14,7 @@ import { AdminRequest, RequirePermission } from '../../auth/jwt-auth.guard.js';
 import { ParseGuidPipe } from '../../common/parse-guid.pipe.js';
 import { unwrap } from '../../core-api/core-api.client.js';
 import { BEARER_SECURITY } from '../../docs/swagger.js';
+import { RevalidateAfter } from '../../revalidate/revalidate.interceptor.js';
 import { CatalogProxy, pick, toTransitionBody } from './catalog-proxy.js';
 
 const LIST_QUERY = [
@@ -30,6 +31,7 @@ const LIST_QUERY = [
  */
 @ApiTags('Admin catalog')
 @ApiBearerAuth(BEARER_SECURITY)
+@RevalidateAfter('catalog')
 @Controller('api/admin/car-models')
 export class AdminCarModelsController {
   constructor(private readonly proxy: CatalogProxy) {}

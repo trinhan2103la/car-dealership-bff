@@ -18,6 +18,7 @@ import { AdminRequest, RequirePermission } from '../../auth/jwt-auth.guard.js';
 import { ParseGuidPipe } from '../../common/parse-guid.pipe.js';
 import { CoreApiClient, unwrap } from '../../core-api/core-api.client.js';
 import { BEARER_SECURITY } from '../../docs/swagger.js';
+import { RevalidateAfter } from '../../revalidate/revalidate.interceptor.js';
 import { CatalogProxy } from '../catalog/catalog-proxy.js';
 import {
   ImageProcessor,
@@ -35,6 +36,7 @@ const REASON_MESSAGES: Record<string, string> = {
 
 @ApiTags('Admin catalog')
 @ApiBearerAuth(BEARER_SECURITY)
+@RevalidateAfter('catalog')
 @Controller('api/admin/car-models/:carModelId/images')
 export class AdminImagesController {
   constructor(

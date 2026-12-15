@@ -29,6 +29,8 @@ export interface ProblemDetails {
   field?: string;
   /** 422 Brand còn CarModel Published: các mẫu xe cần ẩn trước. */
   items?: { name: string; slug: string }[];
+  /** 422 Showroom còn lịch lái thử tương lai: số lịch cần xử lý trước khi chuyển Inactive (Req 11.7). */
+  upcomingTestDriveCount?: number;
 }
 
 const TYPE_BASE = 'https://cdp.example/errors/';
@@ -238,6 +240,14 @@ function buildProblem(n: Normalized, correlationId: string): ProblemDetails {
       .map((i) => ({ name: safeText(i.name), slug: safeText(i.slug) }))
       .filter((i): i is { name: string; slug: string } => !!i.name && !!i.slug);
     if (items.length > 0) problem.items = items;
+  }
+  if (
+    n.status === 422 &&
+    isRecord(n.data) &&
+    Number.isInteger(n.data.upcomingTestDriveCount) &&
+    (n.data.upcomingTestDriveCount as number) >= 0
+  ) {
+    problem.upcomingTestDriveCount = n.data.upcomingTestDriveCount as number;
   }
   if (n.status === 422 && isRecord(n.data)) {
     const rules = buildRules(n.data.rules);

@@ -4,6 +4,74 @@
  */
 
 export interface paths {
+    "/api/app/admin-users/{id}/showrooms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Showrooms.UserShowroomsDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.UserShowroomsDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.UserShowroomsDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.ReplaceUserShowroomsInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.ReplaceUserShowroomsInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Showrooms.ReplaceUserShowroomsInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Showrooms.UserShowroomsDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.UserShowroomsDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.UserShowroomsDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/catalog/brands": {
         parameters: {
             query?: never;
@@ -792,6 +860,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/showrooms/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    Province?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Showrooms.PublicShowroomDto"][];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.PublicShowroomDto"][];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.PublicShowroomDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/app/auth/sessions": {
         parameters: {
             query?: never;
@@ -986,6 +1093,290 @@ export interface paths {
                         "text/plain": components["schemas"]["CarDealership.CoreService.Identity.SessionFailureDto"];
                         "application/json": components["schemas"]["CarDealership.CoreService.Identity.SessionFailureDto"];
                         "text/json": components["schemas"]["CarDealership.CoreService.Identity.SessionFailureDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/showrooms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    Keyword?: string;
+                    Status?: components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomStatus"];
+                    Province?: string;
+                    Page?: number;
+                    PageSize?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Showrooms.ShowroomDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                        "application/json": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Showrooms.ShowroomDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                        "text/json": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Showrooms.ShowroomDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.SaveShowroomInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.SaveShowroomInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Showrooms.SaveShowroomInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/showrooms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.SaveShowroomInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.SaveShowroomInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Showrooms.SaveShowroomInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/showrooms/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.ChangeShowroomStatusInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.ChangeShowroomStatusInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Showrooms.ChangeShowroomStatusInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings/site": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Settings.SiteSettingsDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Settings.SiteSettingsDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Settings.SiteSettingsDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Settings.SaveSiteSettingsInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Settings.SaveSiteSettingsInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Settings.SaveSiteSettingsInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Settings.SiteSettingsDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Settings.SiteSettingsDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Settings.SiteSettingsDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings/site/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Settings.PublicSiteSettingsDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Settings.PublicSiteSettingsDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Settings.PublicSiteSettingsDto"];
                     };
                 };
             };
@@ -1469,6 +1860,119 @@ export interface components {
             error?: string | null;
             message?: string | null;
         };
+        "CarDealership.CoreService.Settings.PublicSiteSettingsDto": {
+            logo?: string | null;
+            favicon?: string | null;
+            banners?: components["schemas"]["CarDealership.CoreService.Settings.SiteBannerDto"][] | null;
+            homeTitle?: string | null;
+            homeDescription?: string | null;
+            hotline?: string | null;
+            companyAddress?: string | null;
+            socialLinks?: components["schemas"]["CarDealership.CoreService.Settings.SiteSocialLinkDto"][] | null;
+            seoTitle?: string | null;
+            seoDescription?: string | null;
+        };
+        "CarDealership.CoreService.Settings.SaveSiteSettingsInput": {
+            values?: unknown;
+            concurrencyStamp?: string | null;
+        };
+        "CarDealership.CoreService.Settings.SiteBannerDto": {
+            imageUrl?: string | null;
+            title?: string | null;
+            linkUrl?: string | null;
+        };
+        "CarDealership.CoreService.Settings.SiteSettingsDto": {
+            values?: components["schemas"]["CarDealership.CoreService.Settings.SiteSettingsValuesDto"];
+            concurrencyStamp?: string | null;
+            /** Format: date-time */
+            lastModificationTime?: string | null;
+        };
+        "CarDealership.CoreService.Settings.SiteSettingsValuesDto": {
+            logo?: string | null;
+            favicon?: string | null;
+            banners?: components["schemas"]["CarDealership.CoreService.Settings.SiteBannerDto"][] | null;
+            homeTitle?: string | null;
+            homeDescription?: string | null;
+            hotline?: string | null;
+            contactEmail?: string | null;
+            companyAddress?: string | null;
+            socialLinks?: components["schemas"]["CarDealership.CoreService.Settings.SiteSocialLinkDto"][] | null;
+            seoTitle?: string | null;
+            seoDescription?: string | null;
+        };
+        "CarDealership.CoreService.Settings.SiteSocialLinkDto": {
+            network?: string | null;
+            url?: string | null;
+        };
+        "CarDealership.CoreService.Showrooms.ChangeShowroomStatusInput": {
+            status?: components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomStatus"];
+            concurrencyStamp?: string | null;
+        };
+        "CarDealership.CoreService.Showrooms.DayHoursDto": {
+            day?: string | null;
+            closed?: boolean;
+            open?: string | null;
+            close?: string | null;
+        };
+        "CarDealership.CoreService.Showrooms.PublicShowroomDto": {
+            /** Format: uuid */
+            id?: string;
+            name?: string | null;
+            address?: string | null;
+            province?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            openingHours?: components["schemas"]["CarDealership.CoreService.Showrooms.DayHoursDto"][] | null;
+            /** Format: double */
+            latitude?: number | null;
+            /** Format: double */
+            longitude?: number | null;
+        };
+        "CarDealership.CoreService.Showrooms.ReplaceUserShowroomsInput": {
+            showroomIds?: string[] | null;
+        };
+        "CarDealership.CoreService.Showrooms.SaveShowroomInput": {
+            name?: string | null;
+            address?: string | null;
+            province?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            openingHours?: components["schemas"]["CarDealership.CoreService.Showrooms.DayHoursDto"][] | null;
+            /** Format: double */
+            latitude?: number | null;
+            /** Format: double */
+            longitude?: number | null;
+            status?: components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomStatus"];
+            concurrencyStamp?: string | null;
+        };
+        "CarDealership.CoreService.Showrooms.ShowroomDto": {
+            /** Format: uuid */
+            id?: string;
+            name?: string | null;
+            address?: string | null;
+            province?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            openingHours?: components["schemas"]["CarDealership.CoreService.Showrooms.DayHoursDto"][] | null;
+            /** Format: double */
+            latitude?: number | null;
+            /** Format: double */
+            longitude?: number | null;
+            status?: components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomStatus"];
+            isDemo?: boolean;
+            concurrencyStamp?: string | null;
+            /** Format: date-time */
+            creationTime?: string;
+            /** Format: date-time */
+            lastModificationTime?: string | null;
+        };
+        /** @enum {string} */
+        "CarDealership.CoreService.Showrooms.ShowroomStatus": "Active" | "Inactive";
+        "CarDealership.CoreService.Showrooms.UserShowroomsDto": {
+            /** Format: uuid */
+            userId?: string;
+            showroomIds?: string[] | null;
+        };
         "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Catalog.Brands.BrandDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
             items?: components["schemas"]["CarDealership.CoreService.Catalog.Brands.BrandDto"][] | null;
             /** Format: int64 */
@@ -1476,6 +1980,11 @@ export interface components {
         };
         "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Catalog.CarModels.CarModelSummaryDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
             items?: components["schemas"]["CarDealership.CoreService.Catalog.CarModels.CarModelSummaryDto"][] | null;
+            /** Format: int64 */
+            totalCount?: number;
+        };
+        "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Showrooms.ShowroomDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
+            items?: components["schemas"]["CarDealership.CoreService.Showrooms.ShowroomDto"][] | null;
             /** Format: int64 */
             totalCount?: number;
         };

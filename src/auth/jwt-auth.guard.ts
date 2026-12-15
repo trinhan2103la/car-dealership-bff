@@ -23,6 +23,7 @@ export type Permission =
   | 'Analytics.View';
 
 export const REQUIRE_PERMISSION_KEY = 'cdp:require-permission';
+export const REQUIRE_ANY_PERMISSION_KEY = 'cdp:require-any-permission';
 
 /**
  * Route cần access token (Bearer). Gọi không tham số = chỉ cần đăng nhập. Kiểm SỚM theo claim `perms`;
@@ -31,12 +32,19 @@ export const REQUIRE_PERMISSION_KEY = 'cdp:require-permission';
 export const RequirePermission = (...permissions: Permission[]): MethodDecorator & ClassDecorator =>
   SetMetadata(REQUIRE_PERMISSION_KEY, permissions);
 
+/**
+ * Như @RequirePermission nhưng chỉ cần MỘT trong các Permission (ví dụ GET Showroom: Showrooms.Manage hoặc Leads.View).
+ * Route chỉ cần đăng nhập thì dùng @RequirePermission() không tham số.
+ */
+export const RequireAnyPermission = (...permissions: Permission[]): MethodDecorator & ClassDecorator =>
+  SetMetadata(REQUIRE_ANY_PERMISSION_KEY, permissions);
+
 export type AdminRequest = Request & { admin?: AccessTokenClaims; correlationId?: string };
 
 const BEARER = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/;
 
 /**
- * Guard toàn cục. Chỉ áp cho route có @RequirePermission.
+ * Guard toàn cục. Chỉ áp cho route có @RequirePermission hoặc @RequireAnyPermission.
  * - Thiếu/sai token → 401 `Unauthenticated` (client về trang đăng nhập).
  * - Token đúng nhưng hết hạn → 401 `TokenExpired` (client refresh MỘT lần rồi gửi lại).
  * - Thiếu Permission → 403 `Forbidden`.
@@ -55,7 +63,11 @@ export class JwtAuthGuard implements CanActivate {
       context.getHandler(),
       context.getClass(),
     ]);
-    if (!required) return true;
+    const anyOf = this.reflector.getAllAndOverride<Permission[] | undefined>(REQUIRE_ANY_PERMISSION_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+    if (!required && !anyOf) return true;
 
     const req = context.switchToHttp().getRequest<AdminRequest>();
     const header = req.headers.authorization;
@@ -71,7 +83,9 @@ export class JwtAuthGuard implements CanActivate {
       });
     }
 
-    if (!required.every((p) => claims.permissions.includes(p))) {
+    const allGranted = (required ?? []).every((p) => claims.permissions.includes(p));
+    const anyGranted = !anyOf || anyOf.some((p) => claims.permissions.includes(p));
+    if (!allGranted || !anyGranted) {
       throw new ForbiddenException({ code: 'Forbidden' });
     }
 

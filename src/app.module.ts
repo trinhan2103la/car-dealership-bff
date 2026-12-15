@@ -8,6 +8,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { CoreApiModule } from './core-api/core-api.module.js';
 import { ErrorsModule } from './errors/errors.module.js';
 import { HealthModule } from './health/health.module.js';
+import { PublicModule } from './public/public.module.js';
+import { RevalidateModule } from './revalidate/revalidate.module.js';
 
 @Module({
   imports: [
@@ -22,7 +24,9 @@ import { HealthModule } from './health/health.module.js';
     CoreApiModule,
     // Auth bằng access token (Bearer) + refresh token (cookie HttpOnly). Không còn CSRF token toàn cục.
     AuthModule,
+    RevalidateModule,
     AdminModule,
+    PublicModule,
   ],
 })
 export class AppModule implements NestModule {
