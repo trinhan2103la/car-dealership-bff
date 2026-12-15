@@ -13,11 +13,13 @@ import { AdminRequest, RequirePermission } from '../../auth/jwt-auth.guard.js';
 import { ParseGuidPipe } from '../../common/parse-guid.pipe.js';
 import { unwrap } from '../../core-api/core-api.client.js';
 import { BEARER_SECURITY } from '../../docs/swagger.js';
+import { RevalidateAfter } from '../../revalidate/revalidate.interceptor.js';
 import { CatalogProxy, toTransitionBody } from './catalog-proxy.js';
 
 /** Proxy CarVariant (lồng dưới CarModel, lệch B) → Core_API `/api/catalog/car-models/{carModelId}/variants`. */
 @ApiTags('Admin catalog')
 @ApiBearerAuth(BEARER_SECURITY)
+@RevalidateAfter('catalog')
 @Controller('api/admin/car-models/:carModelId/variants')
 export class AdminVariantsController {
   constructor(private readonly proxy: CatalogProxy) {}

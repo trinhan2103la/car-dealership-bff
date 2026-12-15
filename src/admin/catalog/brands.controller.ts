@@ -14,6 +14,7 @@ import { AdminRequest, RequirePermission } from '../../auth/jwt-auth.guard.js';
 import { ParseGuidPipe } from '../../common/parse-guid.pipe.js';
 import { unwrap } from '../../core-api/core-api.client.js';
 import { BEARER_SECURITY } from '../../docs/swagger.js';
+import { RevalidateAfter } from '../../revalidate/revalidate.interceptor.js';
 import { CatalogProxy, pick } from './catalog-proxy.js';
 
 const LIST_QUERY = ['keyword', 'status', 'page', 'pageSize'] as const;
@@ -21,6 +22,7 @@ const LIST_QUERY = ['keyword', 'status', 'page', 'pageSize'] as const;
 /** Proxy quản trị Brand → Core_API `/api/catalog/brands`. Giữ nguyên status và body của Core. */
 @ApiTags('Admin catalog')
 @ApiBearerAuth(BEARER_SECURITY)
+@RevalidateAfter('catalog')
 @Controller('api/admin/brands')
 export class AdminBrandsController {
   constructor(private readonly proxy: CatalogProxy) {}
