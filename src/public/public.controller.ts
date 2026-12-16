@@ -1,8 +1,9 @@
-﻿import { Controller, Get, Query, Req } from '@nestjs/common';
+import { Controller, Get, NotFoundException, Param, Query, Req } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import type { Request } from 'express';
 import { unwrap } from '../core-api/core-api.client.js';
 import { CoreApiClient } from '../core-api/core-api.client.js';
+import { parseCarListQuery, SLUG } from './public-query.js';
 import { projectPublicSettings } from './public-settings.js';
 
 type PublicRequest = Request & { correlationId?: string };
@@ -63,6 +64,51 @@ export class PublicController {
       await this.core
         .for({ correlationId: req.correlationId ?? 'unknown' })
         .GET('/api/catalog/public/brands'),
+    );
+  }
+
+  /**
+   * Danh sách xe Published có lọc, sắp xếp, phân trang (Req 2). BFF chỉ kiểm định dạng tham số; tham số sai nghiệp vụ
+   * Core_API trả 400 và mapper đổi sang ProblemDetails theo tham số (Req 2.17).
+   */
+  @Get('cars')
+  async cars(@Req() req: PublicRequest, @Query() query: Record<string, unknown>) {
+    const parsed = parseCarListQuery(query);
+    return unwrap(
+      await this.core
+        .for({ correlationId: req.correlationId ?? 'unknown' })
+        .GET('/api/catalog/public/car-models', {
+          params: { query: parsed as never },
+        }),
+    );
+  }
+
+  /** Chi tiết xe: { carModel }, hoặc { redirect } khi một trong hai Slug là Slug cũ; 404 nếu không có (Req 3.8–3.9). */
+  @Get('cars/:brandSlug/:modelSlug')
+  async car(
+    @Req() req: PublicRequest,
+    @Param('brandSlug') brandSlug: string,
+    @Param('modelSlug') modelSlug: string,
+  ) {
+    if (!SLUG.test(brandSlug) || !SLUG.test(modelSlug)) {
+      throw new NotFoundException();
+    }
+    return unwrap(
+      await this.core
+        .for({ correlationId: req.correlationId ?? 'unknown' })
+        .GET('/api/catalog/public/car-models/by-slug', {
+          params: { query: { brandSlug, modelSlug } },
+        }),
+    );
+  }
+
+  /** Đường dẫn các CarModel Published cho sitemap (Req 6.5). */
+  @Get('sitemap')
+  async sitemap(@Req() req: PublicRequest) {
+    return unwrap(
+      await this.core
+        .for({ correlationId: req.correlationId ?? 'unknown' })
+        .GET('/api/catalog/public/sitemap'),
     );
   }
 }

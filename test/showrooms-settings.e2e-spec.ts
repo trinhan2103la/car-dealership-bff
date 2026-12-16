@@ -1,4 +1,4 @@
-﻿import type { NestExpressApplication } from '@nestjs/platform-express';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeCore, FakeReply, RecordedRequest } from './support/fake-core.js';
@@ -311,6 +311,70 @@ describe('Admin showrooms / settings / scope proxy + public + revalidation (e2e)
       expect(serviceClaims(sent[0]).sub).toBeUndefined();
     });
 
+    it('GET /api/public/cars: chỉ chuyển các khóa đã biết sang tên tham số của Core_API', async () => {
+      coreReply = { status: 200, body: { items: [], totalItems: 0, totalPages: 0, page: 1, pageSize: 12 } };
+      const res = await request(app.getHttpServer()).get(
+        '/api/public/cars?q=vios&brand=toyota&brand=honda&seats=5&seats=7&minPrice=500000000&sort=price_asc&page=2&evil=1',
+      );
+      expect(res.status).toBe(200);
+      const url = new URL(catalogCalls()[0].url, 'http://core');
+      expect(url.pathname).toBe('/api/catalog/public/car-models');
+      expect(url.searchParams.get('Q')).toBe('vios');
+      expect(url.searchParams.getAll('Brand')).toEqual(['toyota', 'honda']);
+      expect(url.searchParams.getAll('Seats')).toEqual(['5', '7']);
+      expect(url.searchParams.get('MinPrice')).toBe('500000000');
+      expect(url.searchParams.get('Sort')).toBe('price_asc');
+      expect(url.searchParams.get('Page')).toBe('2');
+      expect(url.searchParams.has('evil')).toBe(false);
+    });
+
+    it('GET /api/public/cars: tham số sai định dạng → 400 ProblemDetails theo từng tham số, không gọi Core_API', async () => {
+      const res = await request(app.getHttpServer()).get('/api/public/cars?page=abc&pageSize=1.5');
+      expect(res.status).toBe(400);
+      expect(Object.keys(res.body.errors).sort()).toEqual(['page', 'pageSize']);
+      expect(JSON.stringify(res.body)).not.toMatch(/stack|\.cs|at /);
+      expect(catalogCalls()).toHaveLength(0);
+    });
+
+    it('GET /api/public/cars: Core_API từ chối pageSize=49 → 400 cùng định dạng lỗi theo tham số', async () => {
+      coreReply = {
+        status: 400,
+        body: { error: { code: 'Validation', validationErrors: [{ message: 'Kích thước trang phải từ 1 đến 48.', members: ['pageSize'] }] } },
+      };
+      const res = await request(app.getHttpServer()).get('/api/public/cars?pageSize=49');
+      expect(res.status).toBe(400);
+      expect(res.body.errors.pageSize).toHaveLength(1);
+    });
+
+    it('GET /api/public/cars/:brand/:model: chuyển query sang Core_API; trả nguyên { redirect } cho Slug cũ', async () => {
+      coreReply = { status: 200, body: { redirect: '/xe/toyota/vios-moi' } };
+      const res = await request(app.getHttpServer()).get('/api/public/cars/toyota/vios-cu');
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual({ redirect: '/xe/toyota/vios-moi' });
+      const url = new URL(catalogCalls()[0].url, 'http://core');
+      expect(url.pathname).toBe('/api/catalog/public/car-models/by-slug');
+      expect(url.searchParams.get('brandSlug')).toBe('toyota');
+      expect(url.searchParams.get('modelSlug')).toBe('vios-cu');
+    });
+
+    it('GET /api/public/cars/:brand/:model: Slug sai định dạng → 404 mà không gọi Core_API', async () => {
+      const res = await request(app.getHttpServer()).get('/api/public/cars/To%20yota/..%2Fx');
+      expect(res.status).toBe(404);
+      expect(catalogCalls()).toHaveLength(0);
+    });
+
+    it('GET /api/public/cars/:brand/:model: Core_API 404 → 404', async () => {
+      coreReply = { status: 404, body: { error: { message: 'Not found' } } };
+      const res = await request(app.getHttpServer()).get('/api/public/cars/toyota/khong-co');
+      expect(res.status).toBe(404);
+    });
+
+    it('GET /api/public/sitemap: chuyển tiếp route công khai của Core_API', async () => {
+      coreReply = { status: 200, body: [{ path: '/xe/toyota/vios', lastModified: '2026-12-01T00:00:00Z' }] };
+      const res = await request(app.getHttpServer()).get('/api/public/sitemap');
+      expect(res.status).toBe(200);
+      expect(catalogCalls()[0].url).toBe('/api/catalog/public/sitemap');
+    });
     it('Core_API lỗi 500 không lộ host/stack ra ngoài', async () => {
       coreReply = { status: 500, body: { error: { message: 'at Foo.Bar in C:\\src\\x.cs:line 3' } } };
       const res = await request(app.getHttpServer()).get('/api/public/home-cars');
