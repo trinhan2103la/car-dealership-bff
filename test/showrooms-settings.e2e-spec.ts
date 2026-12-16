@@ -1,4 +1,4 @@
-import type { NestExpressApplication } from '@nestjs/platform-express';
+﻿import type { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeCore, FakeReply, RecordedRequest } from './support/fake-core.js';
@@ -294,6 +294,30 @@ describe('Admin showrooms / settings / scope proxy + public + revalidation (e2e)
 
   });
 
+  describe('catalog công khai (ẩn danh)', () => {
+    const catalogCalls = () => core.requests.filter((r) => r.url.startsWith('/api/catalog/public'));
+
+    it.each([
+      ['/api/public/home-cars', '/api/catalog/public/home-cars'],
+      ['/api/public/brands', '/api/catalog/public/brands'],
+    ])('GET %s: không cần token, chỉ gọi route công khai của Core, không kèm sub/sid', async (bff, upstream) => {
+      coreReply = { status: 200, body: [{ id: SHOWROOM, name: 'A' }] };
+      const res = await request(app.getHttpServer()).get(bff);
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual([{ id: SHOWROOM, name: 'A' }]);
+      const sent = catalogCalls();
+      expect(sent).toHaveLength(1);
+      expect(sent[0].url).toBe(upstream);
+      expect(serviceClaims(sent[0]).sub).toBeUndefined();
+    });
+
+    it('Core_API lỗi 500 không lộ host/stack ra ngoài', async () => {
+      coreReply = { status: 500, body: { error: { message: 'at Foo.Bar in C:\\src\\x.cs:line 3' } } };
+      const res = await request(app.getHttpServer()).get('/api/public/home-cars');
+      expect(res.status).toBe(500);
+      expect(JSON.stringify(res.body)).not.toMatch(/\.cs|C:\\|at Foo/);
+    });
+  });
   describe('on-demand revalidation (ADR-010)', () => {
     const revalidations = () => web.requests.filter((r) => r.url === '/api/revalidate');
 

@@ -1,4 +1,4 @@
-import { Controller, Get, Query, Req } from '@nestjs/common';
+﻿import { Controller, Get, Query, Req } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import type { Request } from 'express';
 import { unwrap } from '../core-api/core-api.client.js';
@@ -43,6 +43,26 @@ export class PublicController {
               : {}) as never,
           },
         }),
+    );
+  }
+
+  /** Xe nổi bật trang chủ (Core chọn và giới hạn số lượng; Req 1.4–1.6). Dữ liệu công khai, không kèm Admin_User. */
+  @Get('home-cars')
+  async homeCars(@Req() req: PublicRequest) {
+    return unwrap(
+      await this.core
+        .for({ correlationId: req.correlationId ?? 'unknown' })
+        .GET('/api/catalog/public/home-cars'),
+    );
+  }
+
+  /** Thương hiệu Active có ít nhất một mẫu xe Published (Core lọc; Req 1.2–1.3). */
+  @Get('brands')
+  async brands(@Req() req: PublicRequest) {
+    return unwrap(
+      await this.core
+        .for({ correlationId: req.correlationId ?? 'unknown' })
+        .GET('/api/catalog/public/brands'),
     );
   }
 }
