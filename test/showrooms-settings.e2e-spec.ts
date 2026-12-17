@@ -399,24 +399,24 @@ describe('Admin showrooms / settings / scope proxy + public + revalidation (e2e)
       expect(sent.headers['x-revalidate-secret']).toBe(REVALIDATE_SECRET);
     });
 
-    it('lưu Settings → tags [settings, home]', async () => {
+    it('lưu Settings → tags [settings]', async () => {
       await request(app.getHttpServer())
         .put('/api/admin/settings')
         .set('Authorization', `Bearer ${tokens.all}`)
         .send({ values: { homeTitle: 'T' } });
 
       await vi.waitFor(() => expect(revalidations()).toHaveLength(1));
-      expect(JSON.parse(revalidations()[0].body)).toEqual({ tags: ['settings', 'home'] });
+      expect(JSON.parse(revalidations()[0].body)).toEqual({ tags: ['settings'] });
     });
 
-    it('mutation catalog (Brand) → tags [cars:list, home]', async () => {
+    it('mutation catalog (Brand) → tags [catalog]', async () => {
       await request(app.getHttpServer())
         .post('/api/admin/brands')
         .set('Authorization', `Bearer ${tokens.all}`)
         .send({ name: 'Toyota', slug: 'toyota' });
 
       await vi.waitFor(() => expect(revalidations()).toHaveLength(1));
-      expect(JSON.parse(revalidations()[0].body)).toEqual({ tags: ['cars:list', 'home'] });
+      expect(JSON.parse(revalidations()[0].body)).toEqual({ tags: ['catalog'] });
     });
 
     it('Core_API trả lỗi → KHÔNG revalidate (không làm mới bằng dữ liệu cũ)', async () => {

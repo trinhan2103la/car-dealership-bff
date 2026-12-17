@@ -25,30 +25,18 @@ export const RevalidateAfter = (kind: RevalidateKind): MethodDecorator & ClassDe
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 /**
- * Tag theo ADR-010. Quy ước thống nhất với Public_Website (P4): `cars:list`, `home`, `car:{brandSlug}/{modelSlug}`, `showrooms`,
- * `settings`. Tag của từng mẫu xe chỉ thêm được khi phản hồi của Core_API có đủ `brandSlug` và `slug`; nếu không thì
- * `cars:list` + `home` và ISR 60 giây là lưới an toàn.
+ * Tag theo ADR-010, khớp đúng `ALLOWED_TAGS` của route `app/api/revalidate/route.ts` ở Public_Website
+ * (`settings`, `showrooms`, `catalog`). Route đó trả 400 cho cả yêu cầu nếu có một tag lạ, nên không thêm tag ở đây
+ * khi Public_Website chưa nhận. Mọi dữ liệu danh mục (Brand, CarModel, ảnh, xe nổi bật, sitemap) dùng chung tag `catalog`.
  */
-export function tagsFor(kind: RevalidateKind, body: unknown): string[] {
+export function tagsFor(kind: RevalidateKind): string[] {
   switch (kind) {
     case 'showrooms':
       return ['showrooms'];
     case 'settings':
-      return ['settings', 'home'];
-    case 'catalog': {
-      const tags = ['cars:list', 'home'];
-      const record =
-        typeof body === 'object' && body !== null
-          ? (body as Record<string, unknown>)
-          : {};
-      if (
-        typeof record.brandSlug === 'string' &&
-        typeof record.slug === 'string'
-      ) {
-        tags.push(`car:${record.brandSlug}/${record.slug}`);
-      }
-      return tags;
-    }
+      return ['settings'];
+    case 'catalog':
+      return ['catalog'];
   }
 }
 
@@ -74,10 +62,10 @@ export class RevalidateInterceptor implements NestInterceptor {
       return next.handle();
     }
     return next.handle().pipe(
-      tap((body) => {
+      tap(() => {
         // Không await: admin không phải chờ Public_Website. revalidate() không bao giờ ném.
         void this.revalidate
-          .revalidate(tagsFor(kind, body), req.correlationId)
+          .revalidate(tagsFor(kind), req.correlationId)
           .catch(() => undefined);
       }),
     );

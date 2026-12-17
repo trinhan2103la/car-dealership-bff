@@ -153,19 +153,10 @@ describe('RevalidateService', () => {
 });
 
 describe('tagsFor', () => {
-  it('showrooms → [showrooms]; settings → [settings, home]', () => {
-    expect(tagsFor('showrooms', {})).toEqual(['showrooms']);
-    expect(tagsFor('settings', {})).toEqual(['settings', 'home']);
-  });
-
-  it('catalog → cars:list, home; thêm car:{brandSlug}/{slug} khi phản hồi có đủ', () => {
-    expect(tagsFor('catalog', {})).toEqual(['cars:list', 'home']);
-    expect(tagsFor('catalog', undefined)).toEqual(['cars:list', 'home']);
-    expect(tagsFor('catalog', { slug: 'vios' })).toEqual(['cars:list', 'home']);
-    expect(tagsFor('catalog', { brandSlug: 'toyota', slug: 'vios' })).toEqual([
-      'cars:list',
-      'home',
-      'car:toyota/vios',
-    ]);
+  // Phải khớp ALLOWED_TAGS của route /api/revalidate ở Public_Website: một tag lạ làm route trả 400 cho cả yêu cầu.
+  it('showrooms → [showrooms]; settings → [settings]; catalog → [catalog]', () => {
+    expect(tagsFor('showrooms')).toEqual(['showrooms']);
+    expect(tagsFor('settings')).toEqual(['settings']);
+    expect(tagsFor('catalog')).toEqual(['catalog']);
   });
 });
