@@ -94,6 +94,7 @@ export async function createTestApp(
     ALLOWED_ORIGINS: TEST_ORIGIN,
     AUTH_LOGIN_RATE_LIMIT: '1000',
     AUTH_REFRESH_RATE_LIMIT: '1000',
+    PUBLIC_RATE_LIMIT: '1000',
     ...env,
   });
   const moduleRef = await Test.createTestingModule({

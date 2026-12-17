@@ -13,6 +13,8 @@ import { SessionService } from './session.service.js';
 import {
   LOGIN_RATE_LIMIT_DEFAULT,
   LOGIN_THROTTLER,
+  PUBLIC_RATE_LIMIT_DEFAULT,
+  PUBLIC_THROTTLER,
   RATE_WINDOW_MS_DEFAULT,
   REFRESH_RATE_LIMIT_DEFAULT,
   REFRESH_THROTTLER,
@@ -38,6 +40,13 @@ import {
           limit:
             Number(config.get('AUTH_REFRESH_RATE_LIMIT')) ||
             REFRESH_RATE_LIMIT_DEFAULT,
+          ttl: RATE_WINDOW_MS_DEFAULT,
+        },
+        {
+          name: PUBLIC_THROTTLER,
+          limit:
+            Number(config.get('PUBLIC_RATE_LIMIT')) ||
+            PUBLIC_RATE_LIMIT_DEFAULT,
           ttl: RATE_WINDOW_MS_DEFAULT,
         },
       ],

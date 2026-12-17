@@ -1,9 +1,21 @@
-import { Controller, Get, NotFoundException, Param, Query, Req } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import {
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  Query,
+  Req,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common';
+import { ApiTags, ApiTooManyRequestsResponse } from '@nestjs/swagger';
+import { SkipThrottle, ThrottlerGuard } from '@nestjs/throttler';
 import type { Request } from 'express';
+import { LOGIN_THROTTLER, REFRESH_THROTTLER } from '../auth/auth.constants.js';
 import { unwrap } from '../core-api/core-api.client.js';
 import { CoreApiClient } from '../core-api/core-api.client.js';
 import { parseCarListQuery, SLUG } from './public-query.js';
+import { PublicCacheInterceptor } from './public-cache.interceptor.js';
 import { projectPublicSettings } from './public-settings.js';
 
 type PublicRequest = Request & { correlationId?: string };
@@ -11,8 +23,16 @@ type PublicRequest = Request & { correlationId?: string };
 /**
  * Endpoint công khai cho Public_Website (ẩn danh, không cần đăng nhập). Gọi Core_API bằng Service_Credential scope `bff`
  * KHÔNG kèm Admin_User. Chỉ dữ liệu công khai: Showroom Active và các khóa Website_Setting công khai (Req 4.1, 16.9).
+ *
+ * Trình duyệt cũng gọi được qua rewrite `/api/*` của Public_Website (lọc danh sách xe phía client), nên:
+ * - phản hồi thành công có `Cache-Control` công khai ({@link PublicCacheInterceptor});
+ * - giới hạn tần suất bằng throttler `public` (chỉ throttler này; login/refresh không áp ở đây).
  */
 @ApiTags('Public')
+@ApiTooManyRequestsResponse({ description: 'Vượt giới hạn tần suất, kèm header Retry-After.' })
+@UseGuards(ThrottlerGuard)
+@SkipThrottle({ [LOGIN_THROTTLER]: true, [REFRESH_THROTTLER]: true })
+@UseInterceptors(PublicCacheInterceptor)
 @Controller('api/public')
 export class PublicController {
   constructor(private readonly core: CoreApiClient) {}

@@ -33,7 +33,11 @@ import {
 } from '../docs/api-models.js';
 import { BEARER_SECURITY } from '../docs/swagger.js';
 import { AccessTokenService } from './access-token.service.js';
-import { LOGIN_THROTTLER, REFRESH_THROTTLER } from './auth.constants.js';
+import {
+  LOGIN_THROTTLER,
+  PUBLIC_THROTTLER,
+  REFRESH_THROTTLER,
+} from './auth.constants.js';
 import { AdminRequest, RequirePermission } from './jwt-auth.guard.js';
 import { OriginGuard } from './origin.guard.js';
 import { RefreshCookie } from './refresh-cookie.js';
@@ -110,7 +114,7 @@ export class AuthController {
     type: ProblemDetailsDto,
   })
   @UseGuards(ThrottlerGuard)
-  @SkipThrottle({ [REFRESH_THROTTLER]: true })
+  @SkipThrottle({ [REFRESH_THROTTLER]: true, [PUBLIC_THROTTLER]: true })
   async login(
     @Body() body: unknown,
     @Req() req: AdminRequest,
@@ -143,7 +147,7 @@ export class AuthController {
     type: ProblemDetailsDto,
   })
   @UseGuards(OriginGuard, ThrottlerGuard)
-  @SkipThrottle({ [LOGIN_THROTTLER]: true })
+  @SkipThrottle({ [LOGIN_THROTTLER]: true, [PUBLIC_THROTTLER]: true })
   async refresh(
     @Req() req: AdminRequest,
     @Res({ passthrough: true }) res: Response,
