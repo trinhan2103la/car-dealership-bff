@@ -4,6 +4,267 @@
  */
 
 export interface paths {
+    "/api/app/admin-users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    Keyword?: string;
+                    IsActive?: boolean;
+                    Role?: string;
+                    Page?: number;
+                    PageSize?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Identity.AdminUserDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                        "application/json": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Identity.AdminUserDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                        "text/json": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Identity.AdminUserDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Identity.CreateAdminUserInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Identity.CreateAdminUserInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Identity.CreateAdminUserInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app/admin-users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Identity.UpdateAdminUserInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Identity.UpdateAdminUserInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Identity.UpdateAdminUserInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app/admin-users/{id}/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Identity.ReplaceAdminUserRolesInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Identity.ReplaceAdminUserRolesInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Identity.ReplaceAdminUserRolesInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app/admin-users/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app/admin-users/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/app/admin-users/{id}/showrooms": {
         parameters: {
             query?: never;
@@ -65,6 +326,52 @@ export interface paths {
                 };
             };
         };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/app/audit-entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    ActorId?: string;
+                    EntityType?: string;
+                    EntityId?: string;
+                    Action?: string;
+                    From?: string;
+                    To?: string;
+                    Page?: number;
+                    PageSize?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Audit.AuditEntryDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                        "application/json": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Audit.AuditEntryDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                        "text/json": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Audit.AuditEntryDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                    };
+                };
+            };
+        };
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -899,6 +1206,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/app/roles/matrix": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Identity.RoleMatrixDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Identity.RoleMatrixDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Identity.RoleMatrixDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/app/auth/sessions": {
         parameters: {
             query?: never;
@@ -1557,6 +1901,26 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        "CarDealership.CoreService.Audit.AuditChangeDto": {
+            field?: string | null;
+            before?: unknown;
+            after?: unknown;
+            sensitive?: boolean;
+        };
+        "CarDealership.CoreService.Audit.AuditEntryDto": {
+            /** Format: uuid */
+            id?: string;
+            /** Format: date-time */
+            occurredAt?: string;
+            /** Format: uuid */
+            actorId?: string | null;
+            actorEmail?: string | null;
+            action?: string | null;
+            entityType?: string | null;
+            entityId?: string | null;
+            correlationId?: string | null;
+            changes?: components["schemas"]["CarDealership.CoreService.Audit.AuditChangeDto"][] | null;
+        };
         /** @enum {string} */
         "CarDealership.CoreService.Catalog.BrandStatus": "Active" | "Inactive";
         "CarDealership.CoreService.Catalog.Brands.BrandDto": {
@@ -1824,6 +2188,23 @@ export interface components {
             /** Format: date-time */
             lastModified?: string | null;
         };
+        "CarDealership.CoreService.Identity.AdminUserDto": {
+            /** Format: uuid */
+            id?: string;
+            email?: string | null;
+            isActive?: boolean;
+            roles?: string[] | null;
+            concurrencyStamp?: string | null;
+            /** Format: date-time */
+            creationTime?: string;
+            /** Format: date-time */
+            lastModificationTime?: string | null;
+        };
+        "CarDealership.CoreService.Identity.CreateAdminUserInput": {
+            email?: string | null;
+            password?: string | null;
+            roles?: string[] | null;
+        };
         "CarDealership.CoreService.Identity.CurrentSessionDto": {
             /** Format: uuid */
             sessionId?: string;
@@ -1856,9 +2237,30 @@ export interface components {
         "CarDealership.CoreService.Identity.RefreshTokenInput": {
             refreshToken: string;
         };
+        "CarDealership.CoreService.Identity.ReplaceAdminUserRolesInput": {
+            roles?: string[] | null;
+            concurrencyStamp?: string | null;
+        };
+        "CarDealership.CoreService.Identity.RoleMatrixCellDto": {
+            permission?: string | null;
+            granted?: boolean;
+            scope?: string | null;
+        };
+        "CarDealership.CoreService.Identity.RoleMatrixDto": {
+            permissions?: string[] | null;
+            rows?: components["schemas"]["CarDealership.CoreService.Identity.RoleMatrixRowDto"][] | null;
+        };
+        "CarDealership.CoreService.Identity.RoleMatrixRowDto": {
+            role?: string | null;
+            cells?: components["schemas"]["CarDealership.CoreService.Identity.RoleMatrixCellDto"][] | null;
+        };
         "CarDealership.CoreService.Identity.SessionFailureDto": {
             error?: string | null;
             message?: string | null;
+        };
+        "CarDealership.CoreService.Identity.UpdateAdminUserInput": {
+            email?: string | null;
+            concurrencyStamp?: string | null;
         };
         "CarDealership.CoreService.Settings.PublicSiteSettingsDto": {
             logo?: string | null;
@@ -1973,6 +2375,11 @@ export interface components {
             userId?: string;
             showroomIds?: string[] | null;
         };
+        "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Audit.AuditEntryDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
+            items?: components["schemas"]["CarDealership.CoreService.Audit.AuditEntryDto"][] | null;
+            /** Format: int64 */
+            totalCount?: number;
+        };
         "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Catalog.Brands.BrandDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
             items?: components["schemas"]["CarDealership.CoreService.Catalog.Brands.BrandDto"][] | null;
             /** Format: int64 */
@@ -1980,6 +2387,11 @@ export interface components {
         };
         "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Catalog.CarModels.CarModelSummaryDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
             items?: components["schemas"]["CarDealership.CoreService.Catalog.CarModels.CarModelSummaryDto"][] | null;
+            /** Format: int64 */
+            totalCount?: number;
+        };
+        "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Identity.AdminUserDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
+            items?: components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"][] | null;
             /** Format: int64 */
             totalCount?: number;
         };
