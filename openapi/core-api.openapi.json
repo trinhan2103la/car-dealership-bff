@@ -2711,6 +2711,11 @@
       "CarDealership.CoreService.Catalog.Brands.BrandDto": {
         "type": "object",
         "properties": {
+          "carModelCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "id": {
             "type": "string",
             "format": "uuid"
@@ -2839,6 +2844,18 @@
             "format": "date-time",
             "nullable": true
           },
+          "coverStorageKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "variantCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
           "concurrencyStamp": {
             "type": "string",
             "nullable": true
@@ -2919,6 +2936,18 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
+          },
+          "coverStorageKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "variantCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
           },
           "concurrencyStamp": {
             "type": "string",
