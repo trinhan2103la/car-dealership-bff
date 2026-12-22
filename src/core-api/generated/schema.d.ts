@@ -1924,6 +1924,8 @@ export interface components {
         /** @enum {string} */
         "CarDealership.CoreService.Catalog.BrandStatus": "Active" | "Inactive";
         "CarDealership.CoreService.Catalog.Brands.BrandDto": {
+            /** Format: int32 */
+            carModelCount?: number | null;
             /** Format: uuid */
             id?: string;
             name?: string | null;
@@ -1969,6 +1971,11 @@ export interface components {
             maxPublishedPrice?: number | null;
             /** Format: date-time */
             publishedAt?: string | null;
+            coverStorageKey?: string | null;
+            /** Format: int32 */
+            variantCount?: number;
+            /** Format: date-time */
+            updatedAt?: string;
             concurrencyStamp?: string | null;
             description?: string | null;
             isDemo?: boolean;
@@ -1996,6 +2003,11 @@ export interface components {
             maxPublishedPrice?: number | null;
             /** Format: date-time */
             publishedAt?: string | null;
+            coverStorageKey?: string | null;
+            /** Format: int32 */
+            variantCount?: number;
+            /** Format: date-time */
+            updatedAt?: string;
             concurrencyStamp?: string | null;
         };
         "CarDealership.CoreService.Catalog.CarModels.CarVariantDto": {
