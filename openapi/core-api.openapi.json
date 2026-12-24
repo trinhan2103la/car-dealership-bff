@@ -1407,6 +1407,264 @@
         }
       }
     },
+    "/api/leads": {
+      "get": {
+        "tags": [
+          "Lead"
+        ],
+        "parameters": [
+          {
+            "name": "Type",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadType"
+            }
+          },
+          {
+            "name": "Status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadStatus"
+            }
+          },
+          {
+            "name": "ShowroomId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "CarModelId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "IsPossibleDuplicate",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leads/{id}": {
+      "get": {
+        "tags": [
+          "Lead"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leads/{id}/transitions": {
+      "post": {
+        "tags": [
+          "Lead"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.ChangeLeadStatusInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.ChangeLeadStatusInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.ChangeLeadStatusInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leads/{id}/notes": {
+      "post": {
+        "tags": [
+          "Lead"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.AddLeadNoteInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.AddLeadNoteInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.AddLeadNoteInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/catalog/public/car-models": {
       "get": {
         "tags": [
@@ -1687,6 +1945,54 @@
                   "items": {
                     "$ref": "#/components/schemas/CarDealership.CoreService.Catalog.Public.SitemapEntryDto"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leads/public": {
+      "post": {
+        "tags": [
+          "PublicLead"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.SubmitLeadInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.SubmitLeadInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.SubmitLeadInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.SubmitLeadResultDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.SubmitLeadResultDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.SubmitLeadResultDto"
                 }
               }
             }
@@ -2373,6 +2679,191 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CarDealership.CoreService.Settings.PublicSiteSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leads/test-drives": {
+      "get": {
+        "tags": [
+          "TestDrive"
+        ],
+        "parameters": [
+          {
+            "name": "Status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadStatus"
+            }
+          },
+          {
+            "name": "ShowroomId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "CarModelId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leads/test-drives/{id}": {
+      "get": {
+        "tags": [
+          "TestDrive"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leads/test-drives/{id}/transitions": {
+      "post": {
+        "tags": [
+          "TestDrive"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.TestDriveTransitionInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.TestDriveTransitionInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Leads.TestDriveTransitionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadDetailDto"
                 }
               }
             }
@@ -3875,6 +4366,385 @@
         },
         "additionalProperties": false
       },
+      "CarDealership.CoreService.Leads.AddLeadNoteInput": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Leads.CancelSource": {
+        "enum": [
+          "Customer",
+          "Showroom"
+        ],
+        "type": "string"
+      },
+      "CarDealership.CoreService.Leads.ChangeLeadStatusInput": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadStatus"
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "concurrencyStamp": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Leads.LeadDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "referenceCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadStatus"
+          },
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "carModelId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "showroomId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "consentAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "consentVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "isPossibleDuplicate": {
+            "type": "boolean"
+          },
+          "duplicateOfId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "preferredAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "confirmedSlotAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "registeredAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "confirmedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "cancelledAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "cancelSource": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.CancelSource"
+          },
+          "isDemo": {
+            "type": "boolean"
+          },
+          "concurrencyStamp": {
+            "type": "string",
+            "nullable": true
+          },
+          "creationTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "allowedTargets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadStatus"
+            },
+            "nullable": true
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadHistoryDto"
+            },
+            "nullable": true
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Leads.RelatedLeadDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Leads.LeadHistoryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actorId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "actorEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "fromStatus": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadStatus"
+          },
+          "toStatus": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadStatus"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Leads.LeadListItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "referenceCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadStatus"
+          },
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "phoneMasked": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailMasked": {
+            "type": "string",
+            "nullable": true
+          },
+          "carModelId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "showroomId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "isPossibleDuplicate": {
+            "type": "boolean"
+          },
+          "preferredAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "confirmedSlotAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "creationTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Leads.LeadStatus": {
+        "enum": [
+          "New",
+          "Contacted",
+          "Closed",
+          "Spam",
+          "Registered",
+          "Confirmed",
+          "Completed",
+          "Cancelled"
+        ],
+        "type": "string"
+      },
+      "CarDealership.CoreService.Leads.LeadType": {
+        "enum": [
+          "Consultation",
+          "TestDrive",
+          "ShowroomContact"
+        ],
+        "type": "string"
+      },
+      "CarDealership.CoreService.Leads.RelatedLeadDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "referenceCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadStatus"
+          },
+          "creationTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Leads.SubmitLeadInput": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadType"
+          },
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "carModelId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "showroomId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "preferredAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "consent": {
+            "type": "boolean"
+          },
+          "honeypot": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Leads.SubmitLeadResultDto": {
+        "type": "object",
+        "properties": {
+          "referenceCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Leads.TestDriveTransitionInput": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadStatus"
+          },
+          "confirmedSlotAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "cancelSource": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Leads.CancelSource"
+          },
+          "concurrencyStamp": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "CarDealership.CoreService.Settings.PublicSiteSettingsDto": {
         "type": "object",
         "properties": {
@@ -4350,6 +5220,23 @@
         },
         "additionalProperties": false
       },
+      "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Leads.LeadListItemDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
       "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Showrooms.ShowroomDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
         "type": "object",
         "properties": {
@@ -4389,7 +5276,13 @@
       "name": "CarVariant"
     },
     {
+      "name": "Lead"
+    },
+    {
       "name": "PublicCatalog"
+    },
+    {
+      "name": "PublicLead"
     },
     {
       "name": "PublicShowroom"
@@ -4405,6 +5298,9 @@
     },
     {
       "name": "SiteSettings"
+    },
+    {
+      "name": "TestDrive"
     },
     {
       "name": "VehicleImage"

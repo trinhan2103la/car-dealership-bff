@@ -967,6 +967,182 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/leads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    Type?: components["schemas"]["CarDealership.CoreService.Leads.LeadType"];
+                    Status?: components["schemas"]["CarDealership.CoreService.Leads.LeadStatus"];
+                    ShowroomId?: string;
+                    CarModelId?: string;
+                    From?: string;
+                    To?: string;
+                    IsPossibleDuplicate?: boolean;
+                    Page?: number;
+                    PageSize?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                        "application/json": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                        "text/json": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads/{id}/transitions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Leads.ChangeLeadStatusInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Leads.ChangeLeadStatusInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Leads.ChangeLeadStatusInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads/{id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Leads.AddLeadNoteInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Leads.AddLeadNoteInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Leads.AddLeadNoteInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/catalog/public/car-models": {
         parameters: {
             query?: never;
@@ -1161,6 +1337,49 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Leads.SubmitLeadInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Leads.SubmitLeadInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Leads.SubmitLeadInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Leads.SubmitLeadResultDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Leads.SubmitLeadResultDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Leads.SubmitLeadResultDto"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -1733,6 +1952,135 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/leads/test-drives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    Status?: components["schemas"]["CarDealership.CoreService.Leads.LeadStatus"];
+                    ShowroomId?: string;
+                    CarModelId?: string;
+                    From?: string;
+                    To?: string;
+                    Page?: number;
+                    PageSize?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                        "application/json": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                        "text/json": components["schemas"]["Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads/test-drives/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leads/test-drives/{id}/transitions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CarDealership.CoreService.Leads.TestDriveTransitionInput"];
+                    "text/json": components["schemas"]["CarDealership.CoreService.Leads.TestDriveTransitionInput"];
+                    "application/*+json": components["schemas"]["CarDealership.CoreService.Leads.TestDriveTransitionInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Leads.LeadDetailDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/catalog/car-models/{carModelId}/images": {
         parameters: {
             query?: never;
@@ -2274,6 +2622,129 @@ export interface components {
             email?: string | null;
             concurrencyStamp?: string | null;
         };
+        "CarDealership.CoreService.Leads.AddLeadNoteInput": {
+            note?: string | null;
+        };
+        /** @enum {string} */
+        "CarDealership.CoreService.Leads.CancelSource": "Customer" | "Showroom";
+        "CarDealership.CoreService.Leads.ChangeLeadStatusInput": {
+            to?: components["schemas"]["CarDealership.CoreService.Leads.LeadStatus"];
+            reason?: string | null;
+            concurrencyStamp?: string | null;
+        };
+        "CarDealership.CoreService.Leads.LeadDetailDto": {
+            /** Format: uuid */
+            id?: string;
+            referenceCode?: string | null;
+            type?: components["schemas"]["CarDealership.CoreService.Leads.LeadType"];
+            status?: components["schemas"]["CarDealership.CoreService.Leads.LeadStatus"];
+            fullName?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            message?: string | null;
+            /** Format: uuid */
+            carModelId?: string | null;
+            /** Format: uuid */
+            showroomId?: string | null;
+            /** Format: date-time */
+            consentAt?: string;
+            consentVersion?: string | null;
+            isPossibleDuplicate?: boolean;
+            /** Format: uuid */
+            duplicateOfId?: string | null;
+            /** Format: date-time */
+            preferredAt?: string | null;
+            /** Format: date-time */
+            confirmedSlotAt?: string | null;
+            /** Format: date-time */
+            registeredAt?: string | null;
+            /** Format: date-time */
+            confirmedAt?: string | null;
+            /** Format: date-time */
+            completedAt?: string | null;
+            /** Format: date-time */
+            cancelledAt?: string | null;
+            cancelSource?: components["schemas"]["CarDealership.CoreService.Leads.CancelSource"];
+            isDemo?: boolean;
+            concurrencyStamp?: string | null;
+            /** Format: date-time */
+            creationTime?: string;
+            allowedTargets?: components["schemas"]["CarDealership.CoreService.Leads.LeadStatus"][] | null;
+            history?: components["schemas"]["CarDealership.CoreService.Leads.LeadHistoryDto"][] | null;
+            related?: components["schemas"]["CarDealership.CoreService.Leads.RelatedLeadDto"][] | null;
+        };
+        "CarDealership.CoreService.Leads.LeadHistoryDto": {
+            /** Format: uuid */
+            id?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: uuid */
+            actorId?: string | null;
+            actorEmail?: string | null;
+            fromStatus?: components["schemas"]["CarDealership.CoreService.Leads.LeadStatus"];
+            toStatus?: components["schemas"]["CarDealership.CoreService.Leads.LeadStatus"];
+            note?: string | null;
+        };
+        "CarDealership.CoreService.Leads.LeadListItemDto": {
+            /** Format: uuid */
+            id?: string;
+            referenceCode?: string | null;
+            type?: components["schemas"]["CarDealership.CoreService.Leads.LeadType"];
+            status?: components["schemas"]["CarDealership.CoreService.Leads.LeadStatus"];
+            fullName?: string | null;
+            phoneMasked?: string | null;
+            emailMasked?: string | null;
+            /** Format: uuid */
+            carModelId?: string | null;
+            /** Format: uuid */
+            showroomId?: string | null;
+            isPossibleDuplicate?: boolean;
+            /** Format: date-time */
+            preferredAt?: string | null;
+            /** Format: date-time */
+            confirmedSlotAt?: string | null;
+            /** Format: date-time */
+            creationTime?: string;
+        };
+        /** @enum {string} */
+        "CarDealership.CoreService.Leads.LeadStatus": "New" | "Contacted" | "Closed" | "Spam" | "Registered" | "Confirmed" | "Completed" | "Cancelled";
+        /** @enum {string} */
+        "CarDealership.CoreService.Leads.LeadType": "Consultation" | "TestDrive" | "ShowroomContact";
+        "CarDealership.CoreService.Leads.RelatedLeadDto": {
+            /** Format: uuid */
+            id?: string;
+            referenceCode?: string | null;
+            type?: components["schemas"]["CarDealership.CoreService.Leads.LeadType"];
+            status?: components["schemas"]["CarDealership.CoreService.Leads.LeadStatus"];
+            /** Format: date-time */
+            creationTime?: string;
+        };
+        "CarDealership.CoreService.Leads.SubmitLeadInput": {
+            type?: components["schemas"]["CarDealership.CoreService.Leads.LeadType"];
+            fullName?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            message?: string | null;
+            /** Format: uuid */
+            carModelId?: string | null;
+            /** Format: uuid */
+            showroomId?: string | null;
+            /** Format: date-time */
+            preferredAt?: string | null;
+            consent?: boolean;
+            honeypot?: boolean;
+        };
+        "CarDealership.CoreService.Leads.SubmitLeadResultDto": {
+            referenceCode?: string | null;
+        };
+        "CarDealership.CoreService.Leads.TestDriveTransitionInput": {
+            to?: components["schemas"]["CarDealership.CoreService.Leads.LeadStatus"];
+            /** Format: date-time */
+            confirmedSlotAt?: string | null;
+            reason?: string | null;
+            cancelSource?: components["schemas"]["CarDealership.CoreService.Leads.CancelSource"];
+            concurrencyStamp?: string | null;
+        };
         "CarDealership.CoreService.Settings.PublicSiteSettingsDto": {
             logo?: string | null;
             favicon?: string | null;
@@ -2404,6 +2875,11 @@ export interface components {
         };
         "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Identity.AdminUserDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
             items?: components["schemas"]["CarDealership.CoreService.Identity.AdminUserDto"][] | null;
+            /** Format: int64 */
+            totalCount?: number;
+        };
+        "Volo.Abp.Application.Dtos.PagedResultDto`1[[CarDealership.CoreService.Leads.LeadListItemDto, CarDealership.CoreService.Application.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]": {
+            items?: components["schemas"]["CarDealership.CoreService.Leads.LeadListItemDto"][] | null;
             /** Format: int64 */
             totalCount?: number;
         };
