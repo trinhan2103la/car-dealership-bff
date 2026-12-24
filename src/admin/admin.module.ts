@@ -7,6 +7,10 @@ import { AdminVariantsController } from './catalog/variants.controller.js';
 import { ImageProcessor } from './images/image-processor.js';
 import { AdminAuditController } from './audit/audit.controller.js';
 import { AdminImagesController } from './images/images.controller.js';
+import {
+  AdminLeadsController,
+  AdminTestDrivesController,
+} from './leads/leads.controller.js';
 import { AdminSettingsController } from './settings/settings.controller.js';
 import { AdminShowroomsController } from './showrooms/showrooms.controller.js';
 import { AdminUserShowroomsController } from './showrooms/user-showrooms.controller.js';
@@ -26,6 +30,8 @@ import { AdminRolesController, AdminUsersController } from './users/users.contro
     AdminUsersController,
     AdminRolesController,
     AdminAuditController,
+    AdminLeadsController,
+    AdminTestDrivesController,
   ],
   providers: [CatalogProxy, ImageProcessor],
 })
