@@ -1455,6 +1455,64 @@
         }
       }
     },
+    "/api/jobs/analytics-aggregate": {
+      "post": {
+        "tags": [
+          "Jobs"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.AnalyticsAggregateJobResultDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.AnalyticsAggregateJobResultDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.AnalyticsAggregateJobResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/jobs/analytics-retention": {
+      "post": {
+        "tags": [
+          "Jobs"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.AnalyticsRetentionJobResultDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.AnalyticsRetentionJobResultDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.AnalyticsRetentionJobResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/leads": {
       "get": {
         "tags": [
@@ -3175,6 +3233,40 @@
   },
   "components": {
     "schemas": {
+      "CarDealership.CoreService.Analytics.AnalyticsAggregateJobResultDto": {
+        "type": "object",
+        "properties": {
+          "skipped": {
+            "type": "boolean"
+          },
+          "daysSucceeded": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "daysFailed": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.AnalyticsRetentionJobResultDto": {
+        "type": "object",
+        "properties": {
+          "skipped": {
+            "type": "boolean"
+          },
+          "deletedRows": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "batches": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "CarDealership.CoreService.Analytics.IngestAnalyticsInput": {
         "type": "object",
         "properties": {
@@ -5396,6 +5488,9 @@
     },
     {
       "name": "CarVariant"
+    },
+    {
+      "name": "Jobs"
     },
     {
       "name": "Lead"
