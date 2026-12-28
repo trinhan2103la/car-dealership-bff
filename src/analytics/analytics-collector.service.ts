@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { CoreApiClient } from '../core-api/core-api.client.js';
 import { AnalyticsEvent } from './analytics-event.js';
-import { DropCounter, DropCounts } from './drop-counter.js';
+import { DropCounter } from './drop-counter.js';
 import { EventFilterService, FilterContext } from './event-filter.service.js';
 import { EventRateLimiter } from './event-rate-limiter.js';
 
@@ -13,19 +13,6 @@ export interface CollectContext extends FilterContext {
   ip: string | undefined;
   correlationId: string;
 }
-
-interface CoreAnalyticsBody {
-  events: AnalyticsEvent[];
-  dropped: DropCounts;
-}
-
-/** Hợp đồng `POST /api/analytics/events` của Core_API (task 8.9); chưa có trong OpenAPI đã đồng bộ nên gọi qua kiểu hẹp. */
-type AnalyticsPost = {
-  POST(
-    path: '/api/analytics/events',
-    init: { body: CoreAnalyticsBody },
-  ): Promise<{ response: Response }>;
-};
 
 /**
  * Analytics_Collector phía BFF: lọc ({@link EventFilterService}) → rate limit ({@link EventRateLimiter}) → gửi batch đã lọc
@@ -86,7 +73,7 @@ export class AnalyticsCollectorService {
       const client = this.core.for({
         correlationId,
         timeoutMs: ANALYTICS_CORE_TIMEOUT_MS,
-      }) as unknown as AnalyticsPost;
+      });
       const { response } = await client.POST('/api/analytics/events', {
         body: { events, dropped },
       });

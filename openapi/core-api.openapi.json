@@ -452,6 +452,54 @@
         }
       }
     },
+    "/api/analytics/events": {
+      "post": {
+        "tags": [
+          "AnalyticsEvents"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.IngestAnalyticsInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.IngestAnalyticsInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.IngestAnalyticsInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.IngestAnalyticsResultDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.IngestAnalyticsResultDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.IngestAnalyticsResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/app/audit-entries": {
       "get": {
         "tags": [
@@ -3127,6 +3175,77 @@
   },
   "components": {
     "schemas": {
+      "CarDealership.CoreService.Analytics.IngestAnalyticsInput": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.IngestEventInput"
+            },
+            "nullable": true
+          },
+          "dropped": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.IngestAnalyticsResultDto": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rejected": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.IngestEventInput": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "visitorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "path": {
+            "type": "string",
+            "nullable": true
+          },
+          "carModelId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "referrerDomain": {
+            "type": "string",
+            "nullable": true
+          },
+          "device": {
+            "type": "string",
+            "nullable": true
+          },
+          "clientAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
       "CarDealership.CoreService.Audit.AuditChangeDto": {
         "type": "object",
         "properties": {
@@ -5262,6 +5381,9 @@
     },
     {
       "name": "AdminUserShowroom"
+    },
+    {
+      "name": "AnalyticsEvents"
     },
     {
       "name": "AuditEntry"
