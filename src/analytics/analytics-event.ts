@@ -45,7 +45,9 @@ const eventShape = z.object({
     .max(512)
     .refine((v) => v.startsWith('/') && !CONTROL_CHARS.test(v))
     .transform((v) => v.split(/[?#]/, 1)[0]),
-  carModelId: z.uuid().optional(),
+  // `z.guid()` thay `z.uuid()`: GUID tuần tự của ABP (id CarModel) không theo nibble version/variant của RFC 9562 nên
+  // `z.uuid()` loại nhầm. Phát hiện bởi integration test xuyên tầng với id CarModel thật (task 8.10).
+  carModelId: z.guid().optional(),
   referrerDomain: z
     .string()
     .max(253)

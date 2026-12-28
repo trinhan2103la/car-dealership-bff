@@ -35,6 +35,48 @@ jobs:
       - name: Build
         run: pnpm build
 
+  # Integration test xuyên tầng collector (task 8.10): BFF thật + Core_API thật + PostgreSQL thật.
+  # Dựng stack bằng docker compose của repo core (postgres + migrator + core-api); khóa/mật khẩu sinh ngẫu nhiên mỗi lần chạy.
+  # Mặc định lấy nhánh `main` của core. Khi Core_API chưa merge route ingest, đặt biến repo CORE_REF (ví dụ feat/analytics-p7);
+  # nếu repo core riêng tư, đặt secret CORE_REPO_TOKEN (PAT chỉ đọc).
+  analytics-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.CORE_REPOSITORY || 'trinhan2103la/car-dealership-core' }}
+          ref: ${{ vars.CORE_REF || 'main' }}
+          token: ${{ secrets.CORE_REPO_TOKEN || github.token }}
+          path: car-dealership-core
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Sinh cấu hình dùng-một-lần
+        run: node scripts/gen-integration-env.mjs
+      - name: Dựng PostgreSQL + migrator + Core_API
+        run: >
+          docker compose -p cdp-it -f car-dealership-core/deploy/docker-compose.yml
+          --env-file .integration/compose.env up -d --build
+      - name: Chờ Core_API sống
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:58080/health/live > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker compose -p cdp-it -f car-dealership-core/deploy/docker-compose.yml --env-file .integration/compose.env logs --no-color core-api migrator | tail -n 80
+          echo "::error::Core_API không lên trong 120 giây."
+          exit 1
+      - name: Integration test collector
+        run: pnpm test:e2e analytics-integration
+      - name: Dọn stack
+        if: always()
+        run: docker compose -p cdp-it -f car-dealership-core/deploy/docker-compose.yml --env-file .integration/compose.env down -v
+
   # Chặn secret lộ, lỗ hổng npm mức high, và scope @volo/ (commercial).
   security:
     runs-on: ubuntu-latest

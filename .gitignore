@@ -28,3 +28,6 @@ coverage/
 
 # Cache
 *.tsbuildinfo
+
+# C?u hình integration test xuyên t?ng (sinh b?i scripts/gen-integration-env.mjs)
+.integration/
