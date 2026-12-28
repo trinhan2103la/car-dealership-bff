@@ -147,6 +147,17 @@ describe('CoreApiClient', () => {
     expect((error as Error).message).not.toContain('127.0.0.1');
   });
 
+  it('timeoutMs theo từng lời gọi ghi đè CORE_API_TIMEOUT_MS', async () => {
+    core.handler = () => ({ status: 200, body: {}, delayMs: 500 });
+    const error = await makeClient({ CORE_API_TIMEOUT_MS: '5000' })
+      .for({ correlationId: 'c', timeoutMs: 50 })
+      .GET('/api/app/auth/sessions/current')
+      .catch((e: unknown) => e);
+
+    expect(error).toBeInstanceOf(CoreApiUnavailableError);
+    expect((error as CoreApiUnavailableError).kind).toBe('timeout');
+  });
+
   it('lỗi mạng: kind=network, không lộ host/cổng', async () => {
     const error = await makeClient({ CORE_API_URL: 'http://127.0.0.1:1' })
       .for({ correlationId: 'c' })
