@@ -1455,6 +1455,76 @@
         }
       }
     },
+    "/api/analytics/dashboard": {
+      "get": {
+        "tags": [
+          "Dashboard"
+        ],
+        "parameters": [
+          {
+            "name": "From",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "Granularity",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.DashboardGranularity"
+            }
+          },
+          {
+            "name": "ShowroomId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "CarModelId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.DashboardDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.DashboardDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.DashboardDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/jobs/analytics-aggregate": {
       "post": {
         "tags": [
@@ -3267,6 +3337,175 @@
         },
         "additionalProperties": false
       },
+      "CarDealership.CoreService.Analytics.ConversionRateDto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.DashboardBucketDto": {
+        "type": "object",
+        "properties": {
+          "visits": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "uniqueVisitors": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.UniqueVisitorsDto"
+          },
+          "pageViews": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "carDetailViews": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "leads": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.LeadCountsDto"
+          },
+          "testDrives": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.TestDriveCountsDto"
+          },
+          "start": {
+            "type": "string",
+            "format": "date"
+          },
+          "end": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.DashboardDto": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "granularity": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.DashboardGranularity"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.DashboardMetricsDto"
+          },
+          "conversionRate": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.ConversionRateDto"
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.DashboardBucketDto"
+            },
+            "nullable": true
+          },
+          "topCarModels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.TopCarModelDto"
+            },
+            "nullable": true
+          },
+          "sales": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.SalesMetricsDto"
+          },
+          "containsDemoData": {
+            "type": "boolean"
+          },
+          "demoData": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.DemoDataFlagsDto"
+          },
+          "scopeRestricted": {
+            "type": "boolean"
+          },
+          "lastUpdatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.DashboardGranularity": {
+        "enum": [
+          "Day",
+          "Week",
+          "Month"
+        ],
+        "type": "string"
+      },
+      "CarDealership.CoreService.Analytics.DashboardMetricsDto": {
+        "type": "object",
+        "properties": {
+          "visits": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "uniqueVisitors": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.UniqueVisitorsDto"
+          },
+          "pageViews": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "carDetailViews": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "leads": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.LeadCountsDto"
+          },
+          "testDrives": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.TestDriveCountsDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.DemoDataFlagsDto": {
+        "type": "object",
+        "properties": {
+          "visits": {
+            "type": "boolean"
+          },
+          "uniqueVisitors": {
+            "type": "boolean"
+          },
+          "pageViews": {
+            "type": "boolean"
+          },
+          "carDetailViews": {
+            "type": "boolean"
+          },
+          "topCarModels": {
+            "type": "boolean"
+          },
+          "leads": {
+            "type": "boolean"
+          },
+          "testDrives": {
+            "type": "boolean"
+          },
+          "conversionRate": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "CarDealership.CoreService.Analytics.IngestAnalyticsInput": {
         "type": "object",
         "properties": {
@@ -3334,6 +3573,117 @@
           "clientAt": {
             "type": "string",
             "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.LeadCountsDto": {
+        "type": "object",
+        "properties": {
+          "consultation": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "testDrive": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "showroomContact": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.SalesMetricsDto": {
+        "type": "object",
+        "properties": {
+          "revenue": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.UnsupportedMetricDto"
+          },
+          "vehiclesSold": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.UnsupportedMetricDto"
+          },
+          "salesOrders": {
+            "$ref": "#/components/schemas/CarDealership.CoreService.Analytics.UnsupportedMetricDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.TestDriveCountsDto": {
+        "type": "object",
+        "properties": {
+          "registered": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "confirmed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "completed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cancelled": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.TopCarModelDto": {
+        "type": "object",
+        "properties": {
+          "carModelId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true
+          },
+          "views": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "containsDemoData": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.UniqueVisitorsDto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "available": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CarDealership.CoreService.Analytics.UnsupportedMetricDto": {
+        "type": "object",
+        "properties": {
+          "notSupported": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -5488,6 +5838,9 @@
     },
     {
       "name": "CarVariant"
+    },
+    {
+      "name": "Dashboard"
     },
     {
       "name": "Jobs"

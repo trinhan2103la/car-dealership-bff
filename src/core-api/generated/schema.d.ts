@@ -1010,6 +1010,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/analytics/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    From?: string;
+                    To?: string;
+                    Granularity?: components["schemas"]["CarDealership.CoreService.Analytics.DashboardGranularity"];
+                    ShowroomId?: string;
+                    CarModelId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CarDealership.CoreService.Analytics.DashboardDto"];
+                        "application/json": components["schemas"]["CarDealership.CoreService.Analytics.DashboardDto"];
+                        "text/json": components["schemas"]["CarDealership.CoreService.Analytics.DashboardDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/jobs/analytics-aggregate": {
         parameters: {
             query?: never;
@@ -2380,6 +2423,66 @@ export interface components {
             /** Format: int32 */
             batches?: number;
         };
+        "CarDealership.CoreService.Analytics.ConversionRateDto": {
+            /** Format: double */
+            value?: number | null;
+            label?: string | null;
+        };
+        "CarDealership.CoreService.Analytics.DashboardBucketDto": {
+            /** Format: int64 */
+            visits?: number;
+            uniqueVisitors?: components["schemas"]["CarDealership.CoreService.Analytics.UniqueVisitorsDto"];
+            /** Format: int64 */
+            pageViews?: number;
+            /** Format: int64 */
+            carDetailViews?: number;
+            leads?: components["schemas"]["CarDealership.CoreService.Analytics.LeadCountsDto"];
+            testDrives?: components["schemas"]["CarDealership.CoreService.Analytics.TestDriveCountsDto"];
+            /** Format: date */
+            start?: string;
+            /** Format: date */
+            end?: string;
+        };
+        "CarDealership.CoreService.Analytics.DashboardDto": {
+            /** Format: date */
+            from?: string;
+            /** Format: date */
+            to?: string;
+            granularity?: components["schemas"]["CarDealership.CoreService.Analytics.DashboardGranularity"];
+            totals?: components["schemas"]["CarDealership.CoreService.Analytics.DashboardMetricsDto"];
+            conversionRate?: components["schemas"]["CarDealership.CoreService.Analytics.ConversionRateDto"];
+            series?: components["schemas"]["CarDealership.CoreService.Analytics.DashboardBucketDto"][] | null;
+            topCarModels?: components["schemas"]["CarDealership.CoreService.Analytics.TopCarModelDto"][] | null;
+            sales?: components["schemas"]["CarDealership.CoreService.Analytics.SalesMetricsDto"];
+            containsDemoData?: boolean;
+            demoData?: components["schemas"]["CarDealership.CoreService.Analytics.DemoDataFlagsDto"];
+            scopeRestricted?: boolean;
+            /** Format: date-time */
+            lastUpdatedAt?: string | null;
+        };
+        /** @enum {string} */
+        "CarDealership.CoreService.Analytics.DashboardGranularity": "Day" | "Week" | "Month";
+        "CarDealership.CoreService.Analytics.DashboardMetricsDto": {
+            /** Format: int64 */
+            visits?: number;
+            uniqueVisitors?: components["schemas"]["CarDealership.CoreService.Analytics.UniqueVisitorsDto"];
+            /** Format: int64 */
+            pageViews?: number;
+            /** Format: int64 */
+            carDetailViews?: number;
+            leads?: components["schemas"]["CarDealership.CoreService.Analytics.LeadCountsDto"];
+            testDrives?: components["schemas"]["CarDealership.CoreService.Analytics.TestDriveCountsDto"];
+        };
+        "CarDealership.CoreService.Analytics.DemoDataFlagsDto": {
+            visits?: boolean;
+            uniqueVisitors?: boolean;
+            pageViews?: boolean;
+            carDetailViews?: boolean;
+            topCarModels?: boolean;
+            leads?: boolean;
+            testDrives?: boolean;
+            conversionRate?: boolean;
+        };
         "CarDealership.CoreService.Analytics.IngestAnalyticsInput": {
             events?: components["schemas"]["CarDealership.CoreService.Analytics.IngestEventInput"][] | null;
             dropped?: {
@@ -2403,6 +2506,49 @@ export interface components {
             device?: string | null;
             /** Format: date-time */
             clientAt?: string;
+        };
+        "CarDealership.CoreService.Analytics.LeadCountsDto": {
+            /** Format: int64 */
+            consultation?: number;
+            /** Format: int64 */
+            testDrive?: number;
+            /** Format: int64 */
+            showroomContact?: number;
+            /** Format: int64 */
+            total?: number;
+        };
+        "CarDealership.CoreService.Analytics.SalesMetricsDto": {
+            revenue?: components["schemas"]["CarDealership.CoreService.Analytics.UnsupportedMetricDto"];
+            vehiclesSold?: components["schemas"]["CarDealership.CoreService.Analytics.UnsupportedMetricDto"];
+            salesOrders?: components["schemas"]["CarDealership.CoreService.Analytics.UnsupportedMetricDto"];
+        };
+        "CarDealership.CoreService.Analytics.TestDriveCountsDto": {
+            /** Format: int64 */
+            registered?: number;
+            /** Format: int64 */
+            confirmed?: number;
+            /** Format: int64 */
+            completed?: number;
+            /** Format: int64 */
+            cancelled?: number;
+        };
+        "CarDealership.CoreService.Analytics.TopCarModelDto": {
+            /** Format: uuid */
+            carModelId?: string;
+            name?: string | null;
+            slug?: string | null;
+            /** Format: int64 */
+            views?: number;
+            containsDemoData?: boolean;
+        };
+        "CarDealership.CoreService.Analytics.UniqueVisitorsDto": {
+            /** Format: int64 */
+            value?: number | null;
+            available?: boolean;
+        };
+        "CarDealership.CoreService.Analytics.UnsupportedMetricDto": {
+            notSupported?: boolean;
+            label?: string | null;
         };
         "CarDealership.CoreService.Audit.AuditChangeDto": {
             field?: string | null;
