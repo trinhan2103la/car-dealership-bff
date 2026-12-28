@@ -60,6 +60,6 @@ import {
     OriginGuard,
     { provide: APP_GUARD, useClass: JwtAuthGuard },
   ],
-  exports: [AccessTokenService],
+  exports: [AccessTokenService, RefreshCookie],
 })
 export class AuthModule {}

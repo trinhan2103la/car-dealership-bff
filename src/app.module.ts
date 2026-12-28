@@ -4,10 +4,12 @@ import { LoggerModule } from 'nestjs-pino';
 import { CorrelationIdMiddleware } from './common/correlation-id.middleware.js';
 import { buildLoggerParams } from './common/logger.config.js';
 import { AdminModule } from './admin/admin.module.js';
+import { AnalyticsModule } from './analytics/analytics.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { CoreApiModule } from './core-api/core-api.module.js';
 import { ErrorsModule } from './errors/errors.module.js';
 import { HealthModule } from './health/health.module.js';
+import { JobsModule } from './jobs/jobs.module.js';
 import { LeadsPublicModule } from './leads-public/leads-public.module.js';
 import { PublicModule } from './public/public.module.js';
 import { RevalidateModule } from './revalidate/revalidate.module.js';
@@ -29,6 +31,8 @@ import { RevalidateModule } from './revalidate/revalidate.module.js';
     AdminModule,
     PublicModule,
     LeadsPublicModule,
+    AnalyticsModule,
+    JobsModule,
   ],
 })
 export class AppModule implements NestModule {

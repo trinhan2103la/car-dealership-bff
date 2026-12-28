@@ -26,6 +26,8 @@ export interface CoreRequestContext {
   /** Admin_User của access token đã kiểm → claim sub/sid trong Service_Credential. */
   admin?: AdminIdentity;
   scope?: ServiceScope;
+  /** Ghi đè timeout mặc định (CORE_API_TIMEOUT_MS) cho riêng lời gọi này. */
+  timeoutMs?: number;
 }
 
 export type CoreApi = ReturnType<typeof createClient<paths>>;
@@ -80,7 +82,7 @@ export class CoreApiClient {
 
     const client = createClient<paths>({
       baseUrl: baseUrl.replace(/\/+$/, ''),
-      fetch: (request) => this.fetchWithTimeout(request),
+      fetch: (request) => this.fetchWithTimeout(request, context.timeoutMs),
     });
 
     client.use({
@@ -108,8 +110,11 @@ export class CoreApiClient {
     return Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_CORE_API_TIMEOUT_MS;
   }
 
-  private async fetchWithTimeout(request: Request): Promise<Response> {
-    const signal = AbortSignal.timeout(this.timeoutMs());
+  private async fetchWithTimeout(
+    request: Request,
+    timeoutMs?: number,
+  ): Promise<Response> {
+    const signal = AbortSignal.timeout(timeoutMs ?? this.timeoutMs());
     try {
       return await fetch(new Request(request, { signal }));
     } catch (error) {
