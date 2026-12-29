@@ -35,10 +35,8 @@ jobs:
       - name: Build
         run: pnpm build
 
-  # Integration test xuyên tầng collector (task 8.10): BFF thật + Core_API thật + PostgreSQL thật.
-  # Dựng stack bằng docker compose của repo core (postgres + migrator + core-api); khóa/mật khẩu sinh ngẫu nhiên mỗi lần chạy.
-  # Mặc định lấy nhánh `main` của core. Khi Core_API chưa merge route ingest, đặt biến repo CORE_REF (ví dụ feat/analytics-p7);
-  # nếu repo core riêng tư, đặt secret CORE_REPO_TOKEN (PAT chỉ đọc).
+  # Integration test xuyên tầng collector: BFF + Core_API + PostgreSQL thật, dựng bằng docker compose của repo core.
+  # Mặc định lấy nhánh `main` của core; đặt biến repo CORE_REF nếu cần nhánh khác, secret CORE_REPO_TOKEN nếu core riêng tư.
   analytics-integration:
     runs-on: ubuntu-latest
     steps:

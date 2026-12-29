@@ -28,7 +28,7 @@ const human: FilterContext = { userAgent: CHROME, adminSession: false };
 const filter = (body: unknown, context: FilterContext = human) =>
   new EventFilterService().filter(body, context);
 
-/** Task 8.4 (Req 18.5, 18.6, 18.7): bộ lọc thuần của collector. */
+/** Bộ lọc thuần của collector (Req 18.5, 18.6, 18.7). */
 describe('analytics EventFilterService', () => {
   it('event hợp lệ (page_view, car_detail_view) được giữ nguyên các trường đã chuẩn hóa', () => {
     const result = filter({ events: [pageView(), detailView()] });

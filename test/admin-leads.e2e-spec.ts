@@ -6,7 +6,7 @@ import { createTestApp, sessionHandler, SESSION_ID, USER_ID } from './support/ap
 const LEAD = '3a24dae8-7470-e39f-668f-b851ada88e32';
 type Method = 'get' | 'post';
 type Perm = 'Leads.View' | 'Leads.Manage';
-/** Route Lead / lịch lái thử quản trị của BFF, route Core tương ứng và Permission yêu cầu (task 7.23). */
+/** Route Lead / lịch lái thử quản trị của BFF, route Core tương ứng và Permission yêu cầu. */
 const ROUTES: { method: Method; bff: string; core: string; perm: Perm; body?: object }[] = [
   { method: 'get', bff: '/api/admin/leads', core: '/api/leads', perm: 'Leads.View' },
   { method: 'get', bff: `/api/admin/leads/${LEAD}`, core: `/api/leads/${LEAD}`, perm: 'Leads.View' },

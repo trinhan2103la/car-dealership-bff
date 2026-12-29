@@ -34,11 +34,7 @@ const TEST_DRIVE_QUERY = [
   'page',
   'pageSize',
 ] as const;
-/**
- * Lead quản trị → Core_API `/api/leads` (Req 12). Đọc cần `Leads.View`, đổi trạng thái và ghi chú cần `Leads.Manage`. Giữ
- * nguyên status và body của Core: 400 theo trường, 404 (kể cả ngoài Showroom_Scope), 409 (lệch phiên bản), 422 (chuyển
- * trạng thái không hợp lệ). Body chuyển trạng thái `{to, reason, concurrencyStamp}` đi thẳng sang Core.
- */
+/** Lead quản trị → Core_API `/api/leads` (Req 12). Đọc cần `Leads.View`, ghi cần `Leads.Manage`; giữ nguyên status và body lỗi của Core. */
 @ApiTags('Admin leads')
 @ApiBearerAuth(BEARER_SECURITY)
 @Controller('api/admin/leads')
@@ -99,10 +95,7 @@ export class AdminLeadsController {
     );
   }
 }
-/**
- * Lịch lái thử quản trị → Core_API `/api/leads/test-drives` (Req 13). Đọc cần `Leads.View`, chuyển trạng thái cần
- * `Leads.Manage`. Body `{to, confirmedSlotAt, reason, cancelSource, concurrencyStamp}` đi thẳng sang Core.
- */
+/** Lịch lái thử quản trị → Core_API `/api/leads/test-drives` (Req 13). Đọc cần `Leads.View`, đổi trạng thái cần `Leads.Manage`. */
 @ApiTags('Admin test drives')
 @ApiBearerAuth(BEARER_SECURITY)
 @Controller('api/admin/test-drives')

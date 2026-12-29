@@ -6,10 +6,7 @@ import { unwrap } from '../../core-api/core-api.client.js';
 import { BEARER_SECURITY } from '../../docs/swagger.js';
 import { CatalogProxy } from '../catalog/catalog-proxy.js';
 
-/**
- * Showroom_Scope của Admin_User → Core_API `/api/app/admin-users/{id}/showrooms` (Req 11.5, 11.6). Cần `Users.Manage`.
- * PUT thay THẾ toàn bộ scope; Core_API trả 400 (tập rỗng / Showroom không tồn tại), 404 (user), 422 (không phải SalesStaff).
- */
+/** Showroom_Scope của Admin_User → Core_API `/api/app/admin-users/{id}/showrooms` (Req 11.5, 11.6). Cần `Users.Manage`; PUT thay thế toàn bộ scope. */
 @ApiTags('Admin users')
 @ApiBearerAuth(BEARER_SECURITY)
 @Controller('api/admin/users/:id/showrooms')

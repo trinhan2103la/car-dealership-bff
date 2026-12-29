@@ -15,19 +15,15 @@ export type RevalidateKind = 'catalog' | 'showrooms' | 'settings';
 
 export const REVALIDATE_KIND_KEY = 'cdp:revalidate-kind';
 
-/**
- * Đánh dấu controller/route: mutation (không phải GET/HEAD/OPTIONS) thành công thì làm mới tag tương ứng trên Public_Website.
- * Chỉ chạy khi handler trả về thành công, tức Core_API đã trả 2xx (lỗi từ Core_API làm `unwrap` ném, interceptor không chạy).
- */
+/** Đánh dấu route: mutation (không phải GET/HEAD/OPTIONS) thành công thì làm mới tag tương ứng trên Public_Website. */
 export const RevalidateAfter = (kind: RevalidateKind): MethodDecorator & ClassDecorator =>
   SetMetadata(REVALIDATE_KIND_KEY, kind);
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 /**
- * Tag theo ADR-010, khớp đúng `ALLOWED_TAGS` của route `app/api/revalidate/route.ts` ở Public_Website
- * (`settings`, `showrooms`, `catalog`). Route đó trả 400 cho cả yêu cầu nếu có một tag lạ, nên không thêm tag ở đây
- * khi Public_Website chưa nhận. Mọi dữ liệu danh mục (Brand, CarModel, ảnh, xe nổi bật, sitemap) dùng chung tag `catalog`.
+ * Tag theo ADR-010, khớp `ALLOWED_TAGS` của route `app/api/revalidate/route.ts` ở Public_Website (route trả 400 nếu có tag lạ).
+ * Mọi dữ liệu danh mục dùng chung tag `catalog`.
  */
 export function tagsFor(kind: RevalidateKind): string[] {
   switch (kind) {

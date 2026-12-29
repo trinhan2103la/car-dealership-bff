@@ -14,10 +14,8 @@ import {
 import { normalizePrivateKey, SERVICE_JWT_PRIVATE_KEY_VARIABLE } from '../core-api/service-token.signer.js';
 
 /**
- * Access token của Admin_Portal. BFF ký VÀ kiểm (ES256), Core_API không bao giờ thấy token này.
- * - Khóa riêng `ADMIN_JWT_PRIVATE_KEY`, BẮT BUỘC khác khóa Service_Credential (một khóa lộ không kéo theo khóa kia).
- * - Sống 10 phút; `iss=bff`, `aud=admin-portal` (khác `aud=core-api` của Service_Credential nên không dùng lẫn được).
- * - Claim: `sub` (userId), `sid` (mã phiên), `email`, `roles`, `perms`, `jti`, `iat`, `exp`; header `kid` để xoay khóa.
+ * Access token của Admin_Portal: BFF ký và kiểm (ES256), Core_API không thấy token này. Sống 10 phút; `iss=bff`, `aud=admin-portal`.
+ * Khóa `ADMIN_JWT_PRIVATE_KEY` bắt buộc khác khóa Service_Credential; header `kid` để xoay khóa.
  */
 export const ADMIN_JWT_PRIVATE_KEY_VARIABLE = 'ADMIN_JWT_PRIVATE_KEY';
 export const ACCESS_TOKEN_ISSUER = 'bff';

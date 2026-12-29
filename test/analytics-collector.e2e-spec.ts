@@ -25,7 +25,7 @@ const event = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-/** Task 8.4, 8.5 (Req 18.5-18.8): `POST /api/public/events` trả 202 và chuyển tiếp batch đã lọc sang Core_API. */
+/** `POST /api/public/events` trả 202 và chuyển tiếp batch đã lọc sang Core_API (Req 18.5-18.8). */
 describe('Analytics collector (e2e)', () => {
   const core = new FakeCore();
   let app: NestExpressApplication;

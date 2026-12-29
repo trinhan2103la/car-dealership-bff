@@ -24,9 +24,8 @@ import { CatalogProxy, pick } from '../catalog/catalog-proxy.js';
 const LIST_QUERY = ['keyword', 'status', 'province', 'page', 'pageSize'] as const;
 
 /**
- * Proxy quản trị Showroom → Core_API `/api/showrooms`. Giữ nguyên status và body của Core.
- * Đọc: `Showrooms.Manage` HOẶC `Leads.View` (SalesStaff xem danh sách để lọc Lead); ghi: `Showrooms.Manage`.
- * Core_API kiểm quyền lần cuối. Mutation thành công kích hoạt revalidation tag `showrooms` (ADR-010).
+ * Proxy quản trị Showroom → Core_API `/api/showrooms`. Đọc: `Showrooms.Manage` hoặc `Leads.View`; ghi: `Showrooms.Manage`.
+ * Mutation thành công revalidate tag `showrooms` (ADR-010).
  */
 @ApiTags('Admin showrooms')
 @ApiBearerAuth(BEARER_SECURITY)

@@ -4,11 +4,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 export const SWAGGER_PATH = 'docs';
 export const BEARER_SECURITY = 'access-token';
 
-/**
- * Swagger UI chỉ bật khi KHÔNG phải production.
- * UI ở /docs, JSON ở /docs-json. Auth bằng access token Bearer; refresh token là cookie HttpOnly mà trình duyệt
- * tự gửi (cùng origin), Swagger không cần và không đọc được.
- */
+/** Swagger UI chỉ bật khi không phải production (UI ở /docs, JSON ở /docs-json); auth bằng access token Bearer. */
 export function swaggerEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
   return env.NODE_ENV !== 'production';
 }

@@ -3,12 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { EventFilterService } from './event-filter.service.js';
 
 /**
- * Property 23: Bộ lọc Analytics_Event ở BFF.
- * Validates: Requirements 18.5, 18.6, 18.7.
- *
- * Với event sinh ngẫu nhiên (thiếu trường, loại lạ, UA bot, có phiên admin, lệch giờ), event được chuyển tiếp khi và chỉ khi
- * qua mọi bộ lọc; event chuyển tiếp không chứa IP thô hay User-Agent; mỗi event bị loại tăng đúng một bộ đếm.
- * Lệch giờ > 24 h KHÔNG phải việc của BFF (Core_API loại `clock_skew`, task 8.9) nên ở đây event lệch giờ vẫn được giữ.
+ * Property 23: Bộ lọc Analytics_Event ở BFF (Req 18.5, 18.6, 18.7).
+ * Event ngẫu nhiên được chuyển tiếp khi và chỉ khi qua mọi bộ lọc, không chứa IP/User-Agent thô; mỗi event bị loại tăng đúng một bộ đếm.
+ * Lệch giờ > 24 h do Core_API loại (`clock_skew`) nên ở đây vẫn được giữ.
  */
 const BOT_AGENTS = [
   'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',

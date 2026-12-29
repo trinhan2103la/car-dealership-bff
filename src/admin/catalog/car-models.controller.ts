@@ -25,10 +25,7 @@ const LIST_QUERY = [
   'pageSize',
 ] as const;
 
-/**
- * Proxy quản trị CarModel → Core_API `/api/catalog/car-models`. Xem trước (Req 10.9) dùng `GET :id` vì đã trả đủ
- * variant và ảnh; endpoint `preview` riêng để P5.
- */
+/** Proxy quản trị CarModel → Core_API `/api/catalog/car-models`. Xem trước (Req 10.9) dùng `GET :id`. */
 @ApiTags('Admin catalog')
 @ApiBearerAuth(BEARER_SECURITY)
 @RevalidateAfter('catalog')

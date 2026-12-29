@@ -7,10 +7,8 @@ import { RevalidateAfter } from '../../revalidate/revalidate.interceptor.js';
 import { CatalogProxy } from '../catalog/catalog-proxy.js';
 
 /**
- * Website_Setting → Core_API `/api/settings/site` (Req 16). Cần `Settings.Manage`.
- * PUT chuyển nguyên body `{ values, concurrencyStamp }`: Core_API validate toàn phần (toàn bộ hoặc không gì) và trả 400 theo từng
- * khóa. BFF KHÔNG lọc khóa ở đây (khóa ngoài schema phải bị Core_API từ chối, không được im lặng bỏ qua).
- * Lưu thành công kích hoạt revalidation tag `settings` và `home` (ADR-010).
+ * Website_Setting → Core_API `/api/settings/site` (Req 16). Cần `Settings.Manage`. PUT chuyển nguyên body để Core validate; BFF không lọc khóa.
+ * Lưu xong revalidate tag `settings` và `home` (ADR-010).
  */
 @ApiTags('Admin settings')
 @ApiBearerAuth(BEARER_SECURITY)

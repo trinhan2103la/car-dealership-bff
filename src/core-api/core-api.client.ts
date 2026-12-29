@@ -9,9 +9,8 @@ import {
 } from './service-token.signer.js';
 
 /**
- * Client gọi Core_API. Mỗi request tự gắn:
- * X-Edge-Key, Authorization (Service_Credential ES256 60 s, kèm sub/sid khi thay mặt admin), X-Correlation-Id.
- * Lỗi mạng/timeout được phân loại và KHÔNG chứa host của Core_API (host khó đoán là một lớp phòng thủ).
+ * Client gọi Core_API, tự gắn X-Edge-Key, Authorization (Service_Credential ES256 60 s, kèm sub/sid khi thay mặt admin) và X-Correlation-Id.
+ * Lỗi mạng/timeout được phân loại và không chứa host của Core_API.
  */
 export const CORE_API_URL_VARIABLE = 'CORE_API_URL';
 export const EDGE_KEY_VARIABLE = 'EDGE_KEY';

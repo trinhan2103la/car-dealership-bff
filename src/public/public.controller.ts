@@ -21,12 +21,8 @@ import { projectPublicSettings } from './public-settings.js';
 type PublicRequest = Request & { correlationId?: string };
 
 /**
- * Endpoint công khai cho Public_Website (ẩn danh, không cần đăng nhập). Gọi Core_API bằng Service_Credential scope `bff`
- * KHÔNG kèm Admin_User. Chỉ dữ liệu công khai: Showroom Active và các khóa Website_Setting công khai (Req 4.1, 16.9).
- *
- * Trình duyệt cũng gọi được qua rewrite `/api/*` của Public_Website (lọc danh sách xe phía client), nên:
- * - phản hồi thành công có `Cache-Control` công khai ({@link PublicCacheInterceptor});
- * - giới hạn tần suất bằng throttler `public` (chỉ throttler này; login/refresh không áp ở đây).
+ * Endpoint công khai cho Public_Website (ẩn danh): gọi Core_API bằng Service_Credential scope `bff`, chỉ dữ liệu công khai (Req 4.1, 16.9).
+ * Thành công có `Cache-Control` công khai ({@link PublicCacheInterceptor}); giới hạn tần suất bằng throttler `public`.
  */
 @ApiTags('Public')
 @ApiTooManyRequestsResponse({ description: 'Vượt giới hạn tần suất, kèm header Retry-After.' })
@@ -87,10 +83,7 @@ export class PublicController {
     );
   }
 
-  /**
-   * Danh sách xe Published có lọc, sắp xếp, phân trang (Req 2). BFF chỉ kiểm định dạng tham số; tham số sai nghiệp vụ
-   * Core_API trả 400 và mapper đổi sang ProblemDetails theo tham số (Req 2.17).
-   */
+  /** Danh sách xe Published có lọc, sắp xếp, phân trang (Req 2); BFF chỉ kiểm định dạng, sai nghiệp vụ do Core_API trả 400 (Req 2.17). */
   @Get('cars')
   async cars(@Req() req: PublicRequest, @Query() query: Record<string, unknown>) {
     const parsed = parseCarListQuery(query);

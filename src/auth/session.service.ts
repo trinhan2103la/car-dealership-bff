@@ -54,10 +54,7 @@ function toLoginResult(raw: RawLoginResult | undefined): CoreLoginResult {
   };
 }
 
-/**
- * Gọi nhóm endpoint phiên của Core_API. BFF KHÔNG giữ trạng thái phiên nào (không cache): Core_API là nơi giữ family
- * refresh token và quyết định thu hồi.
- */
+/** Gọi các endpoint phiên của Core_API. BFF không giữ trạng thái phiên nào; Core_API quyết định thu hồi. */
 @Injectable()
 export class SessionService {
   constructor(private readonly core: CoreApiClient) {}

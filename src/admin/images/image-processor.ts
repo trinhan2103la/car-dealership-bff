@@ -60,11 +60,7 @@ const SHARP_INPUT = {
   failOn: 'error' as const,
 };
 
-/**
- * Bộ nhớ native của sharp (libvips) nằm ngoài heap Node. Đo Ngày 89 (resource-usage.md): ảnh PNG 10.000×10.000 với
- * mặc định (cache bật, concurrency = số lõi) đẩy RSS thêm ~350 MiB, vượt ngưỡng 80% × 512 MB của Render free.
- * Tắt cache và chạy 1 luồng libvips mỗi ảnh hạ còn ~175 MiB, thời gian xử lý gần như không đổi.
- */
+/** Tắt cache và chạy 1 luồng libvips mỗi ảnh để giữ RSS thấp (ảnh 10.000×10.000: ~350 → ~175 MiB; ngưỡng Render free 80% × 512 MB). */
 sharp.cache(false);
 sharp.concurrency(1);
 

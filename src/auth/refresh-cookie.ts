@@ -3,13 +3,8 @@ import { ConfigService } from '@nestjs/config';
 import type { Request, Response } from 'express';
 
 /**
- * Cookie refresh token `__Host-cdp_rt`.
- * - `HttpOnly`: JavaScript (kể cả mã XSS) không đọc được.
- * - `SameSite=Strict`: trình duyệt không gửi kèm request khởi phát từ site khác (lớp chống CSRF thứ nhất; lớp thứ hai là
- *   kiểm `Origin` ở OriginGuard).
- * - `__Host-` bắt buộc `Secure`, `Path=/`, KHÔNG `Domain`. Đổi lại BFF CHỈ đọc cookie này ở `/refresh` và `/logout`.
- * - `Expires` = hết hạn tuyệt đối của phiên (7 ngày từ lúc đăng nhập) do Core_API trả.
- * Dev trên HTTP thuần: AUTH_INSECURE_DEV_COOKIE=true (bị bỏ qua khi NODE_ENV=production) → cookie `cdp_rt` không Secure.
+ * Cookie refresh token `__Host-cdp_rt`: `HttpOnly` (XSS không đọc được), `SameSite=Strict` (chống CSRF, lớp thứ hai là OriginGuard),
+ * `__Host-` bắt buộc `Secure`, `Path=/`, không `Domain`. Dev HTTP thuần: AUTH_INSECURE_DEV_COOKIE=true (bỏ qua ở production) → cookie `cdp_rt`.
  */
 export const REFRESH_COOKIE_NAME = '__Host-cdp_rt';
 export const DEV_REFRESH_COOKIE_NAME = 'cdp_rt';

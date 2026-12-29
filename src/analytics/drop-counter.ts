@@ -3,11 +3,8 @@ import { DropReason } from './analytics-event.js';
 export type DropCounts = Partial<Record<DropReason, number>>;
 
 /**
- * Bộ đếm event bị loại theo `reason`, trong bộ nhớ (Req 18.7, design "Drop counter"). Gửi kèm batch kế tiếp tới Core_API.
- *
- * `drain()` lấy toàn bộ số đếm và đặt về 0 NGAY (để hai lần gửi đồng thời không gửi trùng một số đếm). Core_API trả 2xx thì
- * số đã lấy coi như đã gửi xong; lỗi hoặc không phải 2xx thì `restore()` cộng trả lại, giữ nguyên cho batch sau.
- * Số chưa gửi mất khi BFF khởi động lại (chấp nhận được: chỉ phục vụ quan sát).
+ * Bộ đếm event bị loại theo `reason`, trong bộ nhớ (Req 18.7), gửi kèm batch kế tiếp tới Core_API.
+ * `drain()` lấy và đặt về 0 ngay để gửi đồng thời không trùng; gửi lỗi thì `restore()` cộng trả lại. Mất khi BFF khởi động lại.
  */
 export class DropCounter {
   private counts = new Map<DropReason, number>();

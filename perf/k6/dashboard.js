@@ -1,13 +1,7 @@
-// k6: p95 của GET /api/admin/analytics/dashboard cho khoảng 366 ngày (task 8.22, Req 20.10).
-//
-// Chuẩn bị (local, Docker Compose của Core + BFF chạy trỏ vào Core):
-//   1. docker compose -f ../car-dealership-core/deploy/docker-compose.yml up -d     (Core_API + PostgreSQL, đã migrate + seed)
-//   2. psql "$DATABASE_URL" -f perf/k6/seed-dashboard.sql                            (366 ngày Daily_Aggregate)
-//   3. chạy BFF (pnpm start:dev) với CORE_API_URL, EDGE_KEY, SERVICE_JWT_PRIVATE_KEY, ADMIN_JWT_PRIVATE_KEY đúng
-// Chạy:
-//   k6 run -e BASE_URL=http://localhost:3000 -e ADMIN_EMAIL=... -e ADMIN_PASSWORD=... perf/k6/dashboard.js
-// Admin cần Permission Analytics.View (SuperAdmin hoặc Viewer). Mật khẩu chỉ truyền qua biến môi trường, không ghi vào file.
-// Tải: 20 request/giây trong 30 giây; ngưỡng: p(95) < 1000 ms (không tính cold start: có một vòng làm nóng trong setup).
+// k6: p95 của GET /api/admin/analytics/dashboard cho khoảng 366 ngày (Req 20.10).
+// Chuẩn bị: Core_API + PostgreSQL đã migrate và seed, nạp perf/k6/seed-dashboard.sql, chạy BFF với CORE_API_URL, EDGE_KEY và các khóa JWT.
+// Chạy: k6 run -e BASE_URL=http://localhost:3000 -e ADMIN_EMAIL=... -e ADMIN_PASSWORD=... perf/k6/dashboard.js
+// Admin cần Analytics.View; mật khẩu chỉ truyền qua biến môi trường. Tải 20 rps trong 30 s, p(95) < 1000 ms (có vòng làm nóng ở setup).
 import http from 'k6/http';
 import { check, fail } from 'k6';
 

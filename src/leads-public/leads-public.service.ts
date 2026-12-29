@@ -26,11 +26,8 @@ export function fakeReferenceCode(now = new Date()): string {
   return `LD-${yy}${mm}-${tail}`;
 }
 /**
- * Gửi Lead sang Core_API `POST /api/leads/public` bằng Service_Credential scope `bff`, KHÔNG kèm Admin_User.
- * - Dữ liệu sai → 400 theo trường, không gọi Core_API.
- * - Honeypot → gọi Core_API với `honeypot=true`, phản hồi giống thật; Core từ chối thì trả mã giả.
- * - Core_API 400 → giữ nguyên lỗi theo trường; 5xx/timeout (10 s) → lỗi 502/504 KHÔNG có mã tham chiếu.
- * Không log body (họ tên, SĐT, email là dữ liệu cá nhân).
+ * Gửi Lead sang Core_API `POST /api/leads/public` (scope `bff`, không kèm Admin_User). Dữ liệu sai → 400 theo trường; honeypot → gọi Core với `honeypot=true`, phản hồi giống thật.
+ * Core 5xx/timeout (10 s) → 502/504 không có mã tham chiếu. Không log body (dữ liệu cá nhân).
  */
 @Injectable()
 export class LeadsPublicService {

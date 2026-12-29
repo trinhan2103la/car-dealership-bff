@@ -8,10 +8,7 @@ export function bearerToken(header: string | undefined): string | undefined {
   return match?.[1];
 }
 
-/**
- * So token cron với `JOB_TRIGGER_TOKEN` bằng so sánh thời gian hằng số. Cả hai vế được băm SHA-256 trước để độ dài bằng nhau
- * (`timingSafeEqual` ném lỗi khi độ dài khác nhau, và lệch độ dài cũng là một kênh rò rỉ). Thiếu một trong hai vế → false.
- */
+/** So token cron với `JOB_TRIGGER_TOKEN` bằng so sánh thời gian hằng số; băm SHA-256 hai vế trước để `timingSafeEqual` không lỗi và không rò độ dài. */
 export function jobTokenMatches(
   provided: string | undefined,
   expected: string | undefined,

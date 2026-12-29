@@ -3,13 +3,9 @@ import { IncomingMessage, ServerResponse } from 'node:http';
 import { ensureCorrelationId } from './correlation-id.middleware.js';
 
 /**
- * Mỗi request MỘT dòng log gọn.
- * - Trường cố định: service, environment, Correlation_Id, method, path, statusCode, responseTime (ms). Tương tự Core_API.
- * - KHÔNG log header và query string: không lọt cookie/token, và log đỡ rác (trước đây in toàn bộ header trình duyệt).
- * - Mức log theo status: 5xx → error, 4xx → warn, còn lại → info.
- * - 5xx không kèm stack giả "failed with status code 500" của pino-http; lỗi thật do ProblemDetailsFilter ghi riêng.
- * - Bỏ qua GET /health/live (health check của host gọi liên tục).
- * Dev: pino-pretty in một dòng dạng "GET /api/admin/auth/me 200 12ms cid=…". Prod: JSON thuần.
+ * Mỗi request một dòng log: service, environment, Correlation_Id, method, path, statusCode, responseTime. Không log header/query (tránh lọt cookie, token).
+ * Mức log theo status (5xx error, 4xx warn, còn lại info); lỗi 5xx thật do ProblemDetailsFilter ghi riêng; bỏ qua GET /health/live.
+ * Dev: pino-pretty một dòng; prod: JSON thuần.
  */
 type LoggedRequest = IncomingMessage & { id?: string; originalUrl?: string };
 

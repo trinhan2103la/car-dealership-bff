@@ -17,10 +17,7 @@ import type { Request } from 'express';
 import { LeadsThrottlerGuard } from '../common/rate-limit/leads-throttler.js';
 import { LeadsPublicService } from './leads-public.service.js';
 type PublicRequest = Request & { correlationId?: string };
-/**
- * Gửi Lead từ Public_Website (ẩn danh): tư vấn, đăng ký lái thử, liên hệ showroom (Req 5). Một bucket rate limit theo IP
- * cho cả 3 endpoint ({@link LeadsThrottlerGuard}); validate ở BFF rồi Core_API kiểm lại. Thành công trả `{ referenceCode }`.
- */
+/** Gửi Lead từ Public_Website (ẩn danh): tư vấn, lái thử, liên hệ showroom (Req 5). Một bucket rate limit theo IP ({@link LeadsThrottlerGuard}); thành công trả `{ referenceCode }`. */
 @ApiTags('Public leads')
 @ApiCreatedResponse({ description: 'Đã nhận, kèm mã tham chiếu.' })
 @ApiBadRequestResponse({ description: 'ProblemDetails, `errors.{field}` cho từng trường sai.' })

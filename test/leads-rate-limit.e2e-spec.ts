@@ -23,7 +23,7 @@ const valid = {
     consent: true,
   },
 } as const;
-/** Task 7.21, 7.22 (Req 5, 21.4): 3 endpoint gửi Lead, honeypot, map lỗi, rate limit chung 5/10 phút/IP. */
+/** 3 endpoint gửi Lead, honeypot, map lỗi, rate limit chung 5/10 phút/IP (Req 5, 21.4). */
 describe('Public leads (e2e)', () => {
   const core = new FakeCore();
   let app: NestExpressApplication;

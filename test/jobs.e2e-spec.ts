@@ -11,7 +11,7 @@ const claimsOf = (authorization: unknown) =>
     Buffer.from(String(authorization).replace(/^Bearer /, '').split('.')[1], 'base64url').toString('utf8'),
   ) as Record<string, unknown>;
 
-/** Task 8.17 (Req 19.1, 19.12; ADR-009): cổng `POST /internal/jobs/:name` cho cron GitHub Actions. */
+/** Cổng `POST /internal/jobs/:name` cho cron GitHub Actions (Req 19.1, 19.12; ADR-009). */
 describe('Jobs trigger (e2e)', () => {
   const core = new FakeCore();
   let app: NestExpressApplication;

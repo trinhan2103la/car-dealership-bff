@@ -8,17 +8,13 @@ import type { Response } from 'express';
 import { Observable, tap } from 'rxjs';
 
 /**
- * Dữ liệu công khai, như nhau với mọi người xem: trình duyệt giữ 30 s, CDN/proxy giữ 60 s và được trả bản cũ thêm
- * 300 s trong lúc làm mới nền. Khớp ISR 60 s của Public_Website. Server Component của Next không đọc header này
- * (nó dùng `next.revalidate` + tag), header chỉ có tác dụng với lượt gọi từ trình duyệt qua rewrite `/api/*`.
+ * Dữ liệu công khai: trình duyệt giữ 30 s, CDN giữ 60 s + stale 300 s (khớp ISR 60 s). Header chỉ có tác dụng với lượt gọi từ trình duyệt qua rewrite `/api/*`;
+ * Server Component của Next dùng `next.revalidate` + tag.
  */
 export const PUBLIC_CACHE_CONTROL =
   'public, max-age=30, s-maxage=60, stale-while-revalidate=300';
 
-/**
- * Chỉ đặt header khi handler trả về thành công. Lỗi (400, 404, 5xx) đi qua exception filter, không qua `tap`,
- * nên không bao giờ bị cache.
- */
+/** Chỉ đặt header khi handler thành công; lỗi đi qua exception filter, không qua `tap`, nên không bị cache. */
 @Injectable()
 export class PublicCacheInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {

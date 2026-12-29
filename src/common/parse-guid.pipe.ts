@@ -9,9 +9,8 @@ import {
 const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * Kiểm id do Core_API sinh. Không dùng `ParseUUIDPipe` của Nest: nó đòi UUID chuẩn RFC (nibble version 1–8, variant
- * 8–b), mà `IGuidGenerator` tuần tự của ABP sinh GUID có hai nibble đó tùy ý, nên khoảng một nửa id thật bị 400
- * (phát hiện khi kiểm đầu-cuối Ngày 94). Sai định dạng → 400 dạng ABP để mapper trả `errors.{tên tham số}`.
+ * Kiểm id do Core_API sinh. Không dùng `ParseUUIDPipe`: nó đòi UUID chuẩn RFC (nibble version/variant), còn GUID tuần tự của ABP có các nibble đó tùy ý.
+ * Sai định dạng → 400 dạng ABP để mapper trả `errors.{tên tham số}`.
  */
 @Injectable()
 export class ParseGuidPipe implements PipeTransform<unknown, string> {

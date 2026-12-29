@@ -17,16 +17,12 @@ import { createTestApp } from './support/app.js';
 import type { FakeCore } from './support/fake-core.js';
 
 /**
- * Task 8.10 (Req 18.5-18.8, 23.2): integration test xuyên tầng BFF + Core_API + PostgreSQL THẬT.
- *
- * Khác `analytics-collector.e2e-spec.ts` (Core giả): ở đây `POST /api/public/events` của app Nest thật gọi Core_API thật
- * (Service_Credential ES256 + Edge key thật) và test đọc thẳng `ana_events`/`ana_drop_counters` bằng SQL.
- *
- * Cần stack đang chạy; không có thì cả file bị bỏ qua (để `pnpm test:e2e` thường vẫn xanh ở máy không có Docker):
+ * Integration test xuyên tầng (Req 18.5-18.8, 23.2): `POST /api/public/events` của app Nest thật gọi Core_API + PostgreSQL thật, test đọc `ana_events`/`ana_drop_counters` bằng SQL.
+ * Cần stack đang chạy, không có thì cả file bị bỏ qua. Dựng stack:
  *   node scripts/gen-integration-env.mjs
  *   docker compose -p cdp-it -f ../car-dealership-core/deploy/docker-compose.yml --env-file .integration/compose.env up -d --build
  *   pnpm test:e2e analytics-integration
- * Đường dẫn cấu hình đổi được bằng biến `CORE_INTEGRATION_CONFIG` (mặc định `.integration/stack.json`).
+ * Cấu hình đổi được bằng `CORE_INTEGRATION_CONFIG` (mặc định `.integration/stack.json`).
  */
 interface Stack {
   coreUrl: string;

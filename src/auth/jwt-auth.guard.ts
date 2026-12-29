@@ -25,17 +25,11 @@ export type Permission =
 export const REQUIRE_PERMISSION_KEY = 'cdp:require-permission';
 export const REQUIRE_ANY_PERMISSION_KEY = 'cdp:require-any-permission';
 
-/**
- * Route cần access token (Bearer). Gọi không tham số = chỉ cần đăng nhập. Kiểm SỚM theo claim `perms`;
- * Core_API vẫn là nơi quyết định cuối (tra phiên theo `sid` + Permission ABP ở mỗi request).
- */
+/** Route cần access token (Bearer). Kiểm sớm theo claim `perms`; Core_API vẫn quyết định cuối. */
 export const RequirePermission = (...permissions: Permission[]): MethodDecorator & ClassDecorator =>
   SetMetadata(REQUIRE_PERMISSION_KEY, permissions);
 
-/**
- * Như @RequirePermission nhưng chỉ cần MỘT trong các Permission (ví dụ GET Showroom: Showrooms.Manage hoặc Leads.View).
- * Route chỉ cần đăng nhập thì dùng @RequirePermission() không tham số.
- */
+/** Như @RequirePermission nhưng chỉ cần MỘT trong các Permission. */
 export const RequireAnyPermission = (...permissions: Permission[]): MethodDecorator & ClassDecorator =>
   SetMetadata(REQUIRE_ANY_PERMISSION_KEY, permissions);
 
@@ -44,10 +38,8 @@ export type AdminRequest = Request & { admin?: AccessTokenClaims; correlationId?
 const BEARER = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/;
 
 /**
- * Guard toàn cục. Chỉ áp cho route có @RequirePermission hoặc @RequireAnyPermission.
- * - Thiếu/sai token → 401 `Unauthenticated` (client về trang đăng nhập).
- * - Token đúng nhưng hết hạn → 401 `TokenExpired` (client refresh MỘT lần rồi gửi lại).
- * - Thiếu Permission → 403 `Forbidden`.
+ * Guard toàn cục, chỉ áp cho route có @RequirePermission hoặc @RequireAnyPermission.
+ * Thiếu/sai token → 401 `Unauthenticated`; hết hạn → 401 `TokenExpired`; thiếu Permission → 403 `Forbidden`.
  */
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
