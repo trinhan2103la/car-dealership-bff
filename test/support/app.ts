@@ -2,6 +2,7 @@ import { Type } from '@nestjs/common';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
 import { AppModule } from '../../src/app.module.js';
+import { applyHttpDefaults } from '../../src/common/http-defaults.js';
 import {
   FakeCore,
   FakeReply,
@@ -103,7 +104,9 @@ export async function createTestApp(
   }).compile();
   const app = moduleRef.createNestApplication<NestExpressApplication>({
     bufferLogs: true,
+    bodyParser: false,
   });
+  applyHttpDefaults(app);
   app.set('trust proxy', false);
   await app.init();
   return app;

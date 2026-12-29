@@ -172,7 +172,24 @@ describe('Admin image upload (e2e)', () => {
     expect(claims.sid).toBe(SESSION_ID);
   });
 
-  it('Core trả 503 không có body → BFF trả 503 ProblemDetails CoreUnavailable', async () => {
+  it('ảnh khoảng 4 MB (lớn hơn giới hạn JSON 1 MiB) vẫn upload được', async () => {
+    // Ảnh nhiễu PNG khó nén nên kích thước gần 4 MB; giới hạn JSON không áp cho multipart.
+    const noise = Buffer.alloc(1160 * 1160 * 3);
+    for (let i = 0; i < noise.length; i++) noise[i] = (i * 2654435761) >>> 24;
+    const big = await sharp(noise, {
+      raw: { width: 1160, height: 1160, channels: 3 },
+    })
+      .png({ compressionLevel: 0 })
+      .toBuffer();
+    expect(big.length).toBeGreaterThan(3.5 * 1024 * 1024);
+    expect(big.length).toBeLessThan(5 * 1024 * 1024);
+    const res = await request(app.getHttpServer())
+      .post(UPLOAD_URL)
+      .set('Authorization', `Bearer ${editorToken}`)
+      .attach('file', big, { filename: 'xe.png', contentType: 'image/png' });
+    expect(res.status).toBe(200);
+    expect(catalogRequests()).toHaveLength(1);
+  });  it('Core trả 503 không có body → BFF trả 503 ProblemDetails CoreUnavailable', async () => {
     coreReply = { status: 503 };
     const res = await request(app.getHttpServer())
       .post(UPLOAD_URL)

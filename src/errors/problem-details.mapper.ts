@@ -69,6 +69,11 @@ const DEFAULTS: Record<number, Defaults> = {
     code: 'BusinessRule',
     title: 'Không thể thực hiện thao tác',
   },
+  413: {
+    slug: 'payload-too-large',
+    code: 'PayloadTooLarge',
+    title: 'Nội dung yêu cầu quá lớn',
+  },
   429: {
     slug: 'rate-limit',
     code: 'RateLimited',
@@ -297,6 +302,10 @@ export function toProblemDetails(
     );
   }
 
+  // Loi cua body-parser (http-errors): body JSON vuot gioi han.
+  if (isRecord(error) && error.type === 'entity.too.large') {
+    return buildProblem({ status: 413 }, correlationId);
+  }
   return buildProblem({ status: 500 }, correlationId);
 }
 
