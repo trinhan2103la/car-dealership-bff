@@ -86,10 +86,7 @@ export function isHoneypot(body: unknown): boolean {
   const website = (body as { website?: unknown } | null)?.website;
   return typeof website === 'string' ? website.trim() !== '' : website != null && website !== false;
 }
-/**
- * Kiểm body theo loại; sai → 400 liệt kê MỌI trường sai (dạng ABP `validationErrors` để mapper trả `errors.{field}`).
- * Đúng → body gửi Core_API (chỉ các trường đã biết, đã trim).
- */
+/** Kiểm body theo loại; sai → 400 liệt kê mọi trường sai (dạng ABP `validationErrors`); đúng → body đã trim gửi Core_API. */
 export function parseLead(kind: LeadKind, body: unknown): CoreLeadBody {
   const result = SCHEMAS[kind].safeParse(body ?? {});
   if (!result.success) {
@@ -108,10 +105,7 @@ export function parseLead(kind: LeadKind, body: unknown): CoreLeadBody {
   }
   return { type: LEAD_KINDS[kind], ...result.data, honeypot: false };
 }
-/**
- * Body cho request honeypot: KHÔNG validate ở BFF (không để lộ luật cho bot), chỉ giữ chuỗi/boolean của các trường đã biết.
- * Core_API lưu Spam nếu dữ liệu hợp lệ, không thì trả mã giả; phản hồi giống hệt request thật.
- */
+/** Body honeypot: không validate ở BFF để không lộ luật cho bot; Core_API lưu Spam nếu hợp lệ, không thì trả mã giả. */
 export function honeypotBody(kind: LeadKind, body: unknown): CoreLeadBody {
   const b = (typeof body === 'object' && body !== null ? body : {}) as Record<string, unknown>;
   const str = (k: string, max = 2000) =>

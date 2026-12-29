@@ -3,9 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { normalizePhone } from './phone-normalizer.js';
 
 /**
- * Property 4 (task 7.3, Req 5.2, 11.1), phía TypeScript: 9 chữ số + tiền tố `0`/`84`/`+84`, chèn ngẫu nhiên dấu cách, chấm,
- * gạch nối → luôn ra `+84` + đúng 9 chữ số đó; chuẩn hóa là idempotent; sai số chữ số hoặc có ký tự lạ thì bị từ chối.
- * Phía C# cùng luật: `PhoneNumberProperties.cs` ở Core Domain.Tests.
+ * Property 4 (Req 5.2, 11.1): 9 chữ số + tiền tố `0`/`84`/`+84` (chèn dấu cách, chấm, gạch nối) → luôn ra `+84` + 9 chữ số; chuẩn hóa idempotent;
+ * sai số chữ số hoặc ký tự lạ bị từ chối. Phía C# cùng luật: `PhoneNumberProperties.cs` ở Core Domain.Tests.
  */
 const digits9 = fc.stringMatching(/^[0-9]{9}$/);
 const prefix = fc.constantFrom('0', '84', '+84');

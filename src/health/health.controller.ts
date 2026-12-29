@@ -2,12 +2,7 @@ import { Controller, Get } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { HealthCheck, HealthCheckService } from '@nestjs/terminus';
 
-/**
- * Health của BFF.
- * - /health/live: liveness, không phụ thuộc dependency -> 200 khi process còn sống.
- * - /health/ready: readiness; hiện BFF chưa có dependency bắt buộc nên cũng 200.
- *   Khi thêm kiểm Core_API reachability (phase sau) sẽ bổ sung indicator vào đây.
- */
+/** Health của BFF: `/health/live` luôn 200 khi process sống; `/health/ready` hiện cũng 200 vì chưa có dependency bắt buộc. */
 @ApiTags('Health')
 @Controller('health')
 export class HealthController {

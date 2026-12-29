@@ -5,10 +5,7 @@ import { AppModule } from './app.module.js';
 import { applyHttpDefaults } from './common/http-defaults.js';
 import { setupSwagger } from './docs/swagger.js';
 
-/**
- * Bootstrap BFF. Dùng pino (nestjs-pino) làm logger của Nest để log JSON đồng nhất,
- * bufferLogs để bắt cả log khởi động.
- */
+/** Bootstrap BFF: dùng pino (nestjs-pino) làm logger của Nest, `bufferLogs` để bắt cả log khởi động. */
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     bufferLogs: true,

@@ -4,10 +4,8 @@ import { randomUUID } from 'node:crypto';
 import type { IncomingMessage } from 'node:http';
 
 /**
- * Chuẩn hóa Correlation_Id ở BFF, CÙNG quy ước với Core_API.
- * - Header: X-Correlation-Id.
- * - Hợp lệ (^[A-Za-z0-9_-]{1,128}$) thì giữ; thiếu/không hợp lệ thì sinh mới (chống log injection).
- * - Gắn vào req để logger (pino) đọc; trả lại trong response header.
+ * Chuẩn hóa Correlation_Id (header X-Correlation-Id), cùng quy ước với Core_API: hợp lệ (^[A-Za-z0-9_-]{1,128}$) thì giữ,
+ * không thì sinh mới (chống log injection); gắn vào req cho logger và trả lại trong response header.
  */
 export const CORRELATION_ID_HEADER = 'x-correlation-id';
 export const CORRELATION_ID_REGEX = /^[A-Za-z0-9_-]{1,128}$/;
@@ -22,11 +20,7 @@ export function resolveCorrelationId(incoming: unknown): string {
 
 type RequestWithCorrelation = IncomingMessage & { correlationId?: string };
 
-/**
- * MỘT Correlation_Id cho mỗi request, dù ai hỏi trước. pino-http (genReqId) chạy TRƯỚC middleware của Nest, nên trước đây
- * khi client không gửi header thì mỗi bên tự sinh một mã khác nhau (log và response lệch nhau). Giờ mã được gắn vào req
- * ở lần gọi đầu tiên và các lần sau dùng lại.
- */
+/** Một Correlation_Id cho mỗi request: pino-http chạy trước middleware của Nest nên mã được gắn vào req ở lần đầu và dùng lại. */
 export function ensureCorrelationId(req: IncomingMessage): string {
   const r = req as RequestWithCorrelation;
   if (r.correlationId) return r.correlationId;

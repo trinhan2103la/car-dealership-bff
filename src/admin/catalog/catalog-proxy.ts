@@ -34,10 +34,7 @@ export function invalid(field: string, message: string) {
   });
 }
 
-/**
- * Body chuyển trạng thái của Admin_Portal `{to, concurrencyStamp}` → body của Core_API `{status, concurrencyStamp}` (lệch C).
- * Thiếu `to` thì 400 ngay tại BFF, không gọi Core.
- */
+/** Đổi body chuyển trạng thái `{to, concurrencyStamp}` sang `{status, concurrencyStamp}` của Core_API; thiếu `to` → 400 tại BFF. */
 export function toTransitionBody(body: unknown) {
   const b = (typeof body === 'object' && body !== null ? body : {}) as {
     to?: unknown;

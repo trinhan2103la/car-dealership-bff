@@ -13,12 +13,8 @@ import {
 import { FakeCore, FakeReply } from './support/fake-core.js';
 
 /**
- * Ngày 241 (Req 21.12, 22.13): chạy các kịch bản sinh log (gửi Lead có PII, đăng nhập sai, lỗi 500 từ Core_API,
- * request mang JWT/cookie/Edge key) rồi quét TOÀN BỘ log BFF ghi ra; không được chứa PII, mật khẩu, JWT, connection string.
- *
- * Log chạy ở chế độ production (JSON thuần, không pino-pretty worker) và mức `trace` để bắt được mọi dòng.
- * pino ghi qua sonic-boom bằng `fs.writeSync`; Nest Logger (ProblemDetailsFilter...) đi qua pino sau `useLogger`.
- * Bắt cả `process.stdout/stderr.write` phòng khi có chỗ ghi thẳng ra console.
+ * Req 21.12, 22.13: chạy các kịch bản sinh log (Lead có PII, đăng nhập sai, lỗi 500 từ Core_API, request mang JWT/cookie/Edge key) rồi quét toàn bộ log BFF; không được chứa PII, mật khẩu, JWT, connection string.
+ * Chạy ở chế độ production, mức `trace`; bắt cả pino (`fs.writeSync`) lẫn `process.stdout/stderr.write`.
  */
 const MARK = {
   fullName: 'Hoàng Thị PiiMarkerName',

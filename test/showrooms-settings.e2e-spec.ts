@@ -12,7 +12,7 @@ const REVALIDATE_SECRET = 'e2e-revalidate-secret-0123456789abcdef0123456789';
 type Method = 'get' | 'post' | 'put';
 type Perm = 'Showrooms.Manage' | 'Users.Manage' | 'Settings.Manage';
 
-/** Mọi route quản trị Showroom/Settings/Scope của BFF (Ngày 109) với route Core tương ứng và Permission yêu cầu. */
+/** Mọi route quản trị Showroom/Settings/Scope của BFF với route Core tương ứng và Permission yêu cầu. */
 const ROUTES: {
   method: Method;
   bff: string;

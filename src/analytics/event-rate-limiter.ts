@@ -4,12 +4,8 @@ export const EVENT_RATE_WINDOW_MS = 60_000;
 const SWEEP_THRESHOLD = 5000;
 
 /**
- * Giới hạn event (Req 18.8): mỗi khóa (visitor id, IP) giữ tối đa `limit` event trong cửa sổ trượt `windowMs`; các event
- * vượt hạn mức bị từ chối và KHÔNG được ghi vào cửa sổ, nên 60 event ĐẦU được giữ và event ở đúng giây thứ 61 (kể từ event
- * được giữ sớm nhất còn trong cửa sổ) được giữ lại. Event chỉ được nhận khi MỌI khóa của nó còn chỗ; khi nhận thì ghi vào
- * mọi khóa (một event bị chặn bởi khóa này không tiêu hao hạn mức của khóa kia).
- *
- * Lớp thuần: đồng hồ do người gọi đưa vào (`now`, mili giây, không giảm). Bộ nhớ trong tiến trình (ADR-007).
+ * Giới hạn event (Req 18.8): mỗi khóa (visitor id, IP) giữ tối đa `limit` event trong cửa sổ trượt `windowMs`; event vượt hạn mức không được ghi vào cửa sổ.
+ * Event chỉ nhận khi mọi khóa của nó còn chỗ. Lớp thuần: đồng hồ `now` do người gọi đưa vào; bộ nhớ trong tiến trình (ADR-007).
  */
 export class EventRateLimiter {
   private readonly windows = new Map<string, number[]>();

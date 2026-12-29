@@ -15,9 +15,8 @@ export interface CollectContext extends FilterContext {
 }
 
 /**
- * Analytics_Collector phía BFF: lọc ({@link EventFilterService}) → rate limit ({@link EventRateLimiter}) → gửi batch đã lọc
- * kèm `dropped` sang Core_API bằng Service_Credential scope `bff`. Event chuyển tiếp chỉ có các trường đã chuẩn hóa, không
- * IP, không User-Agent. Không bao giờ ném lỗi và không log nội dung event.
+ * Analytics_Collector: lọc ({@link EventFilterService}) → rate limit ({@link EventRateLimiter}) → gửi batch kèm `dropped` sang Core_API (scope `bff`).
+ * Event chuyển tiếp không có IP/User-Agent; không bao giờ ném lỗi và không log nội dung event.
  */
 @Injectable()
 export class AnalyticsCollectorService {
@@ -32,10 +31,7 @@ export class AnalyticsCollectorService {
     private readonly core: CoreApiClient,
   ) {}
 
-  /**
-   * Lọc và rate limit đồng bộ, rồi gửi sang Core_API. Promise trả về hoàn tất khi lời gọi Core_API xong (controller không
-   * chờ); không bao giờ reject.
-   */
+  /** Lọc, rate limit rồi gửi sang Core_API; promise không bao giờ reject. */
   collect(body: unknown, context: CollectContext): Promise<void> {
     try {
       const { kept, dropped } = this.filters.filter(body, context);

@@ -18,10 +18,7 @@ import { CatalogProxy, pick } from '../catalog/catalog-proxy.js';
 
 const LIST_QUERY = ['keyword', 'isActive', 'role', 'page', 'pageSize'] as const;
 
-/**
- * Quản trị Admin_User → Core_API `/api/app/admin-users` (Req 15.5, 15.6). Cần `Users.Manage`. Giữ nguyên status và body
- * của Core: 400 lỗi theo trường, 404, 409 (trùng email, lệch phiên bản), 422 (SuperAdmin cuối cùng).
- */
+/** Quản trị Admin_User → Core_API `/api/app/admin-users` (Req 15.5, 15.6). Cần `Users.Manage`; giữ nguyên status và body lỗi của Core. */
 @ApiTags('Admin users')
 @ApiBearerAuth(BEARER_SECURITY)
 @Controller('api/admin/users')

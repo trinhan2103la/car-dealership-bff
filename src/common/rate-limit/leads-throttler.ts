@@ -15,12 +15,9 @@ interface Bucket {
   resetAt: number;
 }
 /**
- * Giới hạn gửi Lead (Req 21.4): MỘT bucket theo IP dùng chung cho cả 3 endpoint `/api/public/leads/*`, tối đa 5 lần / 10 phút
- * (cửa sổ cố định bắt đầu từ lần gửi đầu). Là guard nên chạy TRƯỚC pipe/validate: request bị từ chối validation vẫn bị đếm.
- * Lần vượt → 429 ProblemDetails kèm `Retry-After` (giây nguyên dương), không gọi Core_API.
- *
- * IP lấy từ `req.ip` (Express, theo `trust proxy` = TRUST_PROXY_HOPS đã xác minh ở P1). Bộ nhớ trong tiến trình (ADR-007:
- * một instance); khởi động lại thì bucket về 0.
+ * Giới hạn gửi Lead (Req 21.4): một bucket theo IP cho cả 3 endpoint `/api/public/leads/*`, tối đa 5 lần / 10 phút (cửa sổ cố định).
+ * Là guard nên chạy trước validate: request bị từ chối vẫn được đếm. Vượt → 429 kèm `Retry-After`, không gọi Core_API.
+ * IP lấy từ `req.ip` (`trust proxy` = TRUST_PROXY_HOPS); bộ nhớ trong tiến trình (ADR-007).
  */
 @Injectable()
 export class LeadsThrottlerGuard implements CanActivate {

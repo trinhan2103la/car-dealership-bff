@@ -1,13 +1,7 @@
 #!/usr/bin/env node
-// Sinh cặp khóa ES256 (ECDSA P-256). Script chỉ in ra stdout, KHÔNG ghi file nên không có nguy cơ commit nhầm khóa.
-// Biến môi trường khó chứa nhiều dòng: dùng dạng một dòng (xuống dòng thay bằng "\n").
-//
-// node scripts/gen-es256.mjs         Service_Credential BFF → Core_API.
-//   - Khóa RIÊNG  -> secret BFF: SERVICE_JWT_PRIVATE_KEY
-//   - Khóa CÔNG KHAI -> ĐỒNG BỘ THỦ CÔNG sang secret `car-dealership-core`: SERVICE_JWT_PUBLIC_KEY
-//
-// node scripts/gen-es256.mjs admin   Access token của Admin_Portal (BFF vừa ký vừa kiểm).
-//   - Khóa RIÊNG  -> secret BFF: ADMIN_JWT_PRIVATE_KEY (KHÁC khóa Service_Credential). Không có gì gửi sang Core_API.
+// Sinh cặp khóa ES256 (ECDSA P-256), chỉ in ra stdout, không ghi file. Khóa in dạng một dòng (xuống dòng thay bằng \n).
+// Mặc định (Service_Credential BFF → Core_API): khóa riêng vào SERVICE_JWT_PRIVATE_KEY, khóa công khai đồng bộ tay sang SERVICE_JWT_PUBLIC_KEY của core.
+// Tham số `admin` (access token Admin_Portal): khóa riêng vào ADMIN_JWT_PRIVATE_KEY, phải khác khóa Service_Credential, không gửi sang Core_API.
 import { generateKeyPairSync } from 'node:crypto';
 
 const admin = process.argv[2] === 'admin';

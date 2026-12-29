@@ -76,8 +76,8 @@ function validateLogin(body: unknown): { email: string; password: string } {
 const cid = (req: AdminRequest) => req.correlationId ?? 'unknown';
 
 /**
- * Auth Admin bằng access token (Bearer, 10 phút, trong bộ nhớ SPA) + refresh token (cookie HttpOnly, xoay vòng).
- * Refresh token KHÔNG BAO GIỜ nằm trong body response. Response có token đều `Cache-Control: no-store`.
+ * Auth Admin: access token Bearer (10 phút) + refresh token cookie HttpOnly xoay vòng. Refresh token không nằm trong body;
+ * response có token đều `Cache-Control: no-store`.
  */
 @ApiTags('Admin auth')
 @ApiServiceUnavailableResponse({

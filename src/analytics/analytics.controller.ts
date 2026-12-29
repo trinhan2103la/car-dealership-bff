@@ -6,10 +6,7 @@ import { AnalyticsCollectorService } from './analytics-collector.service.js';
 
 type CollectorRequest = Request & { correlationId?: string };
 
-/**
- * Nhận batch Analytics_Event từ Public_Website (ẩn danh, qua rewrite `/api/*`). LUÔN trả 202 không body, kể cả khi event bị
- * loại: không để client biết lý do loại (Req 18.5). Việc lọc/gửi Core_API chạy sau khi đã trả lời.
- */
+/** Nhận batch Analytics_Event từ Public_Website (ẩn danh). Luôn trả 202 không body để client không biết lý do bị loại (Req 18.5). */
 @ApiTags('Public analytics')
 @ApiAcceptedResponse({ description: 'Đã nhận (không nói event có được giữ hay không).' })
 @Controller('api/public/events')

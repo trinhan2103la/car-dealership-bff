@@ -1,7 +1,4 @@
-/**
- * Các khóa Website_Setting CÔNG KHAI mà Public_Website được thấy (Req 16.9). Khớp `SiteSettingsSchema` của Core_API.
- * `contactEmail` cố ý KHÔNG có ở đây: khóa không công khai.
- */
+/** Khóa Website_Setting công khai mà Public_Website được thấy (Req 16.9), khớp `SiteSettingsSchema` của Core; `contactEmail` cố ý không có. */
 export const PUBLIC_SETTING_KEYS = [
   'logo',
   'favicon',
@@ -15,11 +12,7 @@ export const PUBLIC_SETTING_KEYS = [
   'seoDescription',
 ] as const;
 
-/**
- * Phòng thủ nhiều lớp: dù Core_API đã chỉ trả khóa công khai, BFF vẫn chỉ cho qua danh sách trên và bỏ khóa null,
- * nên khóa không công khai vắng mặt HOÀN TOÀN (kể cả khi Core_API lỡ trả `contactEmail: null`).
- * Hàm thuần, không bao giờ ném.
- */
+/** Phòng thủ nhiều lớp: chỉ cho qua khóa công khai và bỏ khóa null, kể cả khi Core_API lỡ trả `contactEmail: null`. Hàm thuần, không ném. */
 export function projectPublicSettings(body: unknown): Record<string, unknown> {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {
     return {};

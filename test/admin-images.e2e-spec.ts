@@ -10,8 +10,7 @@ import {
   USER_ID,
 } from './support/app.js';
 
-// GUID tuần tự kiểu ABP (nibble version 'e', variant '6'): KHÔNG phải UUID chuẩn RFC. ParseUUIDPipe của Nest từ chối
-// id dạng này; BFF dùng ParseGuidPipe nên phải nhận (lỗi thật phát hiện khi kiểm đầu-cuối Ngày 94).
+// GUID tuần tự kiểu ABP (nibble version 'e', variant '6'), không phải UUID chuẩn RFC; ParseGuidPipe phải nhận.
 const MODEL_ID = '3a24dae8-7470-e39f-668f-b851ada88e32';
 const UPLOAD_URL = `/api/admin/car-models/${MODEL_ID}/images`;
 const CORE_UPLOAD = `/api/catalog/car-models/${MODEL_ID}/images`;

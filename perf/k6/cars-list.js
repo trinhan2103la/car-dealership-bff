@@ -1,14 +1,8 @@
-// k6: API danh sách xe công khai GET /api/public/cars (task 9.4, Req 2.20).
-//
-// Chuẩn bị (local, Docker Compose):
-//   1. node scripts/gen-integration-env.mjs
-//      docker compose -p cdp-it -f ../car-dealership-core/deploy/docker-compose.yml --env-file .integration/compose.env up -d --build
-//   2. psql "<databaseUrl trong .integration/stack.json>" -f perf/k6/seed-cars-list.sql      (đủ 200 CarModel Published)
-//   3. chạy BFF (node dist/main.js) trỏ CORE_API_URL vào Core_API của stack, PUBLIC_RATE_LIMIT đủ lớn cho 10 rps từ một IP
-// Chạy:
-//   k6 run -e BASE_URL=http://localhost:3000 perf/k6/cars-list.js
-// Tải: 10 request/giây trong 60 giây sau làm nóng; ngưỡng p(95) < 500 ms và 0% 5xx.
+// k6: GET /api/public/cars (Req 2.20). Tải 10 rps trong 60 s sau làm nóng; ngưỡng p(95) < 500 ms và 0% 5xx.
 // Mỗi request đổi trang/sắp xếp/bộ lọc để không chỉ đo cache.
+// Chuẩn bị: node scripts/gen-integration-env.mjs, dựng stack docker compose của core, nạp perf/k6/seed-cars-list.sql (200 CarModel Published),
+// chạy BFF với CORE_API_URL trỏ vào stack và PUBLIC_RATE_LIMIT đủ lớn cho 10 rps từ một IP.
+// Chạy: k6 run -e BASE_URL=http://localhost:3000 perf/k6/cars-list.js
 import http from 'k6/http';
 import { check } from 'k6';
 import { Counter } from 'k6/metrics';

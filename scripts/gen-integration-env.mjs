@@ -1,8 +1,5 @@
-// Sinh cấu hình dùng-một-lần cho integration test xuyên tầng (BFF + Core_API + PostgreSQL), task 8.10.
-// Ghi vào .integration/ (đã gitignore):
-//   compose.env  -> docker compose --env-file (khởi động postgres + migrator + core-api của repo core)
-//   stack.json   -> test/analytics-integration.e2e-spec.ts đọc (URL, edge key, khóa riêng, chuỗi kết nối DB)
-// Mọi bí mật sinh ngẫu nhiên mỗi lần chạy, không có giá trị cố định nào trong repo.
+// Sinh cấu hình dùng một lần cho integration test xuyên tầng, ghi vào .integration/ (đã gitignore):
+// compose.env cho docker compose, stack.json cho test/analytics-integration.e2e-spec.ts. Bí mật sinh ngẫu nhiên mỗi lần chạy.
 // Dùng: node scripts/gen-integration-env.mjs
 import { generateKeyPairSync, randomBytes } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';

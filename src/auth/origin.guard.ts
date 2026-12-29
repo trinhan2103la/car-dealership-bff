@@ -3,12 +3,8 @@ import { ConfigService } from '@nestjs/config';
 import type { Request } from 'express';
 
 /**
- * Chống CSRF cho hai endpoint DUY NHẤT dựa vào cookie (`/refresh`, `/logout`). API còn lại dùng
- * `Authorization: Bearer` mà trình duyệt không tự gửi nên không cần.
- * - Bắt buộc header `Origin` khớp CHÍNH XÁC một giá trị trong `ALLOWED_ORIGINS` (phân tách dấu phẩy).
- * - Thiếu `Origin` → từ chối (trình duyệt luôn gửi Origin cho POST cross-origin lẫn same-origin hiện đại).
- * - Production thiếu `ALLOWED_ORIGINS` → từ chối mọi thứ (đóng mặc định). Dev mặc định cho Admin_Portal (Vite :5173)
- *   và Swagger UI của BFF (:3000).
+ * Chống CSRF cho hai endpoint dùng cookie (`/refresh`, `/logout`): header `Origin` phải khớp chính xác một giá trị trong `ALLOWED_ORIGINS`.
+ * Thiếu `Origin` hoặc production thiếu `ALLOWED_ORIGINS` → từ chối; dev mặc định cho Admin_Portal (:5173) và Swagger UI (:3000).
  */
 export const ALLOWED_ORIGINS_VARIABLE = 'ALLOWED_ORIGINS';
 export const DEV_DEFAULT_ORIGINS = ['http://localhost:5173', 'http://localhost:3000'];

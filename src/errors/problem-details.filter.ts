@@ -42,10 +42,7 @@ export class ProblemDetailsFilter implements ExceptionFilter {
   }
 }
 
-/**
- * @nestjs/throttler có tên (login, refresh) đặt header `Retry-After-<tên>`; client chuẩn chỉ hiểu `Retry-After`
- * (RFC 9110). Lấy giá trị lớn nhất trong các header có tên rồi đặt thêm header chuẩn.
- */
+/** Throttler có tên đặt header `Retry-After-<tên>`; lấy giá trị lớn nhất rồi đặt thêm `Retry-After` chuẩn (RFC 9110). */
 export function ensureRetryAfter(
   res: Pick<Response, 'getHeader' | 'getHeaderNames' | 'setHeader'>,
 ): void {

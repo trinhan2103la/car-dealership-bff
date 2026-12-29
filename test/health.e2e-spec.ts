@@ -3,9 +3,7 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
 
-/**
- * /health/live trả 200 và response có header X-Correlation-Id.
- */
+/** /health/live trả 200 và response có header X-Correlation-Id. */
 describe('Health (e2e)', () => {
   let app: INestApplication;
 

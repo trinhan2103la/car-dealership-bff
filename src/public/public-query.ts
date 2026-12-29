@@ -1,10 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 
-/**
- * Tham số danh sách xe công khai (Req 2). BFF chỉ kiểm ĐỊNH DẠNG (số nguyên, độ dài, số phần tử) và chỉ cho qua các
- * khóa đã biết; quy tắc nghiệp vụ (page ≥ 1, pageSize 1–48, sort hỗ trợ, min ≤ max, brand tồn tại) do Core_API quyết định
- * và trả 400 cùng định dạng lỗi theo tham số (Req 2.17).
- */
+/** Tham số danh sách xe công khai (Req 2). BFF chỉ kiểm định dạng và cho qua các khóa đã biết; quy tắc nghiệp vụ do Core_API quyết định, trả 400 theo tham số (Req 2.17). */
 export interface CarListQuery {
   Q?: string;
   Brand?: string[];

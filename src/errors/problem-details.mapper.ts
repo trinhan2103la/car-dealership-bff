@@ -4,10 +4,7 @@ import {
   CoreApiUnavailableError,
 } from '../core-api/core-api.client.js';
 
-/**
- * Đổi MỌI lỗi (ABP qua Core_API, lỗi Nest, lỗi mạng, lỗi lạ) sang
- * ProblemDetails. Giữ nguyên status và lỗi theo trường; loại bỏ stack trace, hostname, đường dẫn, SQL khỏi output.
- */
+/** Đổi mọi lỗi (ABP qua Core_API, Nest, mạng) sang ProblemDetails, giữ nguyên status và lỗi theo trường, loại stack trace, hostname, đường dẫn, SQL. */
 export interface ProblemRule {
   code: string;
   passed: boolean;
@@ -290,8 +287,7 @@ export function toProblemDetails(
   if (error instanceof HttpException) {
     const status = clampStatus(error.getStatus());
     const response = error.getResponse();
-    // Lỗi route không tồn tại / lỗi framework: message của Nest có thể chứa path, nên chỉ lấy khi là lỗi do ta chủ ý
-    // (response là object có `code`).
+    // Lỗi framework (route không tồn tại): message của Nest có thể chứa path nên chỉ lấy khi response là object có `code`.
     const own =
       isRecord(response) && typeof response.code === 'string'
         ? response

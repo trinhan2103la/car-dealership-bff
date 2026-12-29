@@ -25,16 +25,12 @@ type JobRequest = Request & { correlationId?: string };
 export const JOB_NAMES = ['analytics-aggregate', 'analytics-retention'] as const;
 export type JobName = (typeof JOB_NAMES)[number];
 
-/**
- * Lần chạy đầu của aggregate có thể tính tới 90 ngày, và Core_API free có thể đang ngủ, nên timeout rộng hơn mặc định.
- * Cron gọi với `--max-time 120`, nên giữ dưới mức đó.
- */
+/** Timeout rộng hơn mặc định: lần aggregate đầu tính tới 90 ngày và Core_API free có thể đang ngủ; cron gọi `--max-time 120`. */
 export const JOB_CORE_TIMEOUT_MS = 100_000;
 
 /**
- * Cổng cho cron (ADR-009): `POST /internal/jobs/:name` với `Authorization: Bearer <JOB_TRIGGER_TOKEN>`. Token đúng thì BFF
- * ký Service_Credential `scope=jobs` và chuyển sang `POST /api/jobs/:name` của Core_API. Thiếu/sai token, thiếu cấu hình
- * `JOB_TRIGGER_TOKEN`, hoặc tên job lạ đều trả 404 (không lộ endpoint tồn tại). Không có Bearer của Admin_User ở đây.
+ * Cổng cho cron (ADR-009): `POST /internal/jobs/:name` với Bearer `JOB_TRIGGER_TOKEN`, ký Service_Credential `scope=jobs` rồi chuyển sang Core_API.
+ * Thiếu/sai token, thiếu cấu hình hoặc tên job lạ đều trả 404 để không lộ endpoint.
  */
 @ApiExcludeController()
 @Controller('internal/jobs')

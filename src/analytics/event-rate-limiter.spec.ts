@@ -15,7 +15,7 @@ const event = (visitorId = VISITOR) => ({
   clientAt: '2026-12-28T10:00:00.000Z',
 });
 
-/** Task 8.5 (Req 18.7, 18.8): cửa sổ trượt 60 event / 60 s và bộ đếm dropped. */
+/** Cửa sổ trượt 60 event / 60 s và bộ đếm dropped (Req 18.7, 18.8). */
 describe('EventRateLimiter', () => {
   it('giữ 60 event đầu trong 60 s, event thứ 61 bị loại', () => {
     const limiter = new EventRateLimiter();

@@ -36,9 +36,8 @@ const loginResult = (refreshToken: string | null, permissions: string[]) => ({
 });
 
 /**
- * Core_API giả cho nhóm endpoint phiên:
- * - login đúng mật khẩu → RT_1; refresh RT_1 → RT_2; refresh RT_2 → grace (refreshToken null); còn lại 401.
- * - revoke bất kỳ token đúng dạng → 204. current cần Service JWT có sub/sid (BFF tự ký) → 200; `revoked` = true → 401.
+ * Core_API giả cho các endpoint phiên: login đúng → RT_1; refresh RT_1 → RT_2; refresh RT_2 → grace (refreshToken null); còn lại 401.
+ * revoke token đúng dạng → 204; current cần Service JWT có sub/sid → 200, `revoked` = true → 401.
  */
 export function sessionHandler(
   options: { permissions?: string[]; revoked?: () => boolean } = {},

@@ -13,7 +13,7 @@ const DASHBOARD = '/api/admin/analytics/dashboard';
 const CORE_DASHBOARD = '/api/analytics/dashboard';
 const isCore = (req: RecordedRequest) => req.url.startsWith('/api/analytics');
 
-/** Dashboard analytics của BFF → Core_API (task 8.22, Req 20.10-20.12, 20.14). */
+/** Dashboard analytics của BFF → Core_API (Req 20.10-20.12, 20.14). */
 describe('Admin analytics dashboard proxy (e2e)', () => {
   const core = new FakeCore();
   let app: NestExpressApplication;

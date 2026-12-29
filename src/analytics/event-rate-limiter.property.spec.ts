@@ -3,11 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { EventRateLimiter } from './event-rate-limiter.js';
 
 /**
- * Property 24: Rate limit event giữ 60 sự kiện đầu.
- * Validates: Requirements 18.8.
- *
- * Với luồng event có timestamp không giảm của nhiều visitor/IP, mọi cửa sổ 60 s của một khóa giữ tối đa 60 event, event giữ
- * là event sớm nhất (không có event bị loại nào đứng trước một event được giữ mà đã đủ chỗ), và giữ + loại = tổng.
+ * Property 24: Rate limit event giữ 60 sự kiện đầu (Req 18.8).
+ * Mọi cửa sổ 60 s của một khóa giữ tối đa 60 event, là các event sớm nhất, và giữ + loại = tổng.
  */
 const LIMIT = 60;
 const WINDOW = 60_000;

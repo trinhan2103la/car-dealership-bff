@@ -6,8 +6,8 @@ import { FakeCore, FakeReply } from './support/fake-core.js';
 import { createTestApp } from './support/app.js';
 
 /**
- * `/api/public/*` mở cho trình duyệt qua rewrite của Public_Website: phản hồi thành công có Cache-Control công khai,
- * lỗi thì không; throttler `public` trả 429 khi vượt giới hạn và không ảnh hưởng đăng nhập.
+ * `/api/public/*` qua rewrite của Public_Website: thành công có Cache-Control công khai, lỗi thì không;
+ * throttler `public` trả 429 khi vượt giới hạn và không ảnh hưởng đăng nhập.
  */
 describe('Public endpoints: Cache-Control + throttle (e2e)', () => {
   const core = new FakeCore();

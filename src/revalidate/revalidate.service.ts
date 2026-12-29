@@ -5,18 +5,13 @@ export const PUBLIC_WEB_URL_VARIABLE = 'PUBLIC_WEB_URL';
 export const REVALIDATE_SECRET_VARIABLE = 'REVALIDATE_SECRET';
 export const REVALIDATE_TIMEOUT_VARIABLE = 'REVALIDATE_TIMEOUT_MS';
 export const DEFAULT_REVALIDATE_TIMEOUT_MS = 3_000;
-/** Header chứa secret; route `app/api/revalidate/route.ts` của Public_Website (P4) so khớp bằng so sánh thời gian hằng số. */
+/** Header chứa secret; route `app/api/revalidate/route.ts` của Public_Website so khớp bằng so sánh thời gian hằng số. */
 export const REVALIDATE_SECRET_HEADER = 'x-revalidate-secret';
 export const REVALIDATE_PATH = '/api/revalidate';
 
 /**
- * On-demand revalidation (ADR-010): sau khi một mutation nội dung thành công ở Core_API, gọi
- * `POST {PUBLIC_WEB_URL}/api/revalidate` với `{ tags }` để Next.js chạy `revalidateTag`.
- *
- * - Lỗi (mạng, timeout, HTTP không 2xx, thiếu secret) CHỈ được log, KHÔNG BAO GIỜ ném: mutation đã thành công ở Core_API,
- *   và ISR `revalidate: 60` vẫn bảo đảm Req 16.6.
- * - `PUBLIC_WEB_URL` trống (P3: Public_Website chưa có) thì bỏ qua, không gọi gì.
- * - Log chỉ có danh sách tag, mã HTTP hoặc loại lỗi. Không bao giờ log secret hay URL.
+ * On-demand revalidation (ADR-010): sau mutation thành công ở Core_API, gọi `POST {PUBLIC_WEB_URL}/api/revalidate` với `{ tags }`.
+ * Lỗi chỉ được log, không ném (mutation đã thành công, ISR `revalidate: 60` vẫn bảo đảm Req 16.6); `PUBLIC_WEB_URL` trống thì bỏ qua; không log secret hay URL.
  */
 @Injectable()
 export class RevalidateService {

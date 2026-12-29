@@ -17,7 +17,7 @@ const IMAGE = '3a24dae8-7b22-03d4-2e5f-60718293a4b5';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 
-/** Mọi route quản trị catalog của BFF (Ngày 90, 91) với route Core tương ứng và Permission yêu cầu. */
+/** Mọi route quản trị catalog của BFF với route Core tương ứng và Permission yêu cầu. */
 const ROUTES: {
   method: Method;
   bff: string;

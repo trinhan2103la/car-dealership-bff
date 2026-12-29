@@ -3,10 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
 import { importPKCS8, SignJWT, type CryptoKey } from 'jose';
 
-/**
- * BFF ký Service_Credential ES256 sống 60 giây gửi Core_API.
- * Hằng số khớp `ServiceCredential` phía Core_API. Khóa riêng CHỈ đọc từ env, không bao giờ log.
- */
+/** Ký Service_Credential ES256 sống 60 s gửi Core_API; hằng số khớp `ServiceCredential` phía Core. Khóa riêng chỉ đọc từ env, không log. */
 export const SERVICE_JWT_PRIVATE_KEY_VARIABLE = 'SERVICE_JWT_PRIVATE_KEY';
 export const SERVICE_TOKEN_ISSUER = 'bff';
 export const SERVICE_TOKEN_AUDIENCE = 'core-api';
@@ -40,11 +37,7 @@ export class ServiceTokenSigner {
 
   constructor(private readonly config: ConfigService) {}
 
-  /**
-   * Ký token mới cho một request. `correlationId` đưa vào claim `cid`.
-   * Khi request thay mặt một Admin_User (access token đã kiểm), thêm `sub` (userId) + `sid` (mã phiên) để
-   * Core_API tra phiên và thu hồi có hiệu lực ngay.
-   */
+  /** Ký token mới cho một request; thay mặt Admin_User thì thêm `sub` + `sid` để Core_API tra phiên và thu hồi ngay. */
   async sign(
     correlationId: string,
     scope: ServiceScope = 'bff',

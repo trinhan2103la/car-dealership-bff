@@ -28,11 +28,9 @@ const add = (tally: DropTally, reason: DropReason, n = 1) => {
 };
 
 /**
- * Bộ lọc thuần (không I/O) cho batch Analytics_Event ở BFF (Req 18.5, 18.6, 18.7). Thứ tự quyết định lý do loại:
- * 1. Body không phải `{events: []}` → 1 × `invalid_schema`; batch quá {@link MAX_BATCH_EVENTS} event → mỗi event 1 × `invalid_schema`.
- * 2. Từng event: sai định dạng → `invalid_schema`; `type` lạ → `unsupported_type`.
- * 3. Request của bot → `bot`; request mang phiên admin → `admin_session`.
- * Rate limit nằm ở {@link EventRateLimiter}, chạy sau bộ lọc này để bot/event hỏng không tiêu hao hạn mức.
+ * Bộ lọc thuần cho batch Analytics_Event (Req 18.5-18.7). Thứ tự loại: body sai dạng hoặc quá {@link MAX_BATCH_EVENTS} → `invalid_schema`;
+ * event sai định dạng → `invalid_schema`, `type` lạ → `unsupported_type`; bot → `bot`; phiên admin → `admin_session`.
+ * Rate limit ({@link EventRateLimiter}) chạy sau để event hỏng không tiêu hao hạn mức.
  */
 @Injectable()
 export class EventFilterService {

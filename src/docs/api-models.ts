@@ -1,9 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
-/**
- * Lớp CHỈ để mô tả schema cho Swagger (BFF không dùng class-validator; kiểm dữ liệu thủ công ở controller).
- * Giữ khớp với response thật: auth.controller.ts, problem-details.mapper.ts.
- */
+/** Lớp chỉ để mô tả schema cho Swagger (không dùng class-validator); giữ khớp response thật ở auth.controller.ts, problem-details.mapper.ts. */
 export class LoginRequestDto {
   @ApiProperty({ example: 'admin@example.com', maxLength: 320 })
   email!: string;

@@ -33,10 +33,7 @@ const HOSTNAME = /^[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?$/;
 // eslint-disable-next-line no-control-regex
 const CONTROL_CHARS = /[\u0000-\u001f\u007f]/;
 
-/**
- * Hình dạng một event theo payload của Tracker (camelCase, `clientAt` ISO 8601 có offset). Trường lạ (ví dụ client cố gửi
- * `ip`, `userAgent`) bị bỏ vì zod mặc định loại trường không khai báo. `path` bị cắt ở `?`/`#` (không bao giờ giữ query).
- */
+/** Event theo payload của Tracker (`clientAt` ISO 8601 có offset). Trường lạ bị bỏ; `path` bị cắt ở `?`/`#`. */
 const eventShape = z.object({
   type: z.enum(EVENT_TYPES),
   visitorId: z.uuid(),
@@ -45,8 +42,7 @@ const eventShape = z.object({
     .max(512)
     .refine((v) => v.startsWith('/') && !CONTROL_CHARS.test(v))
     .transform((v) => v.split(/[?#]/, 1)[0]),
-  // `z.guid()` thay `z.uuid()`: GUID tuần tự của ABP (id CarModel) không theo nibble version/variant của RFC 9562 nên
-  // `z.uuid()` loại nhầm. Phát hiện bởi integration test xuyên tầng với id CarModel thật (task 8.10).
+  // `z.guid()` thay `z.uuid()`: GUID tuần tự của ABP không theo nibble version/variant của RFC nên `z.uuid()` loại nhầm.
   carModelId: z.guid().optional(),
   referrerDomain: z
     .string()
@@ -62,8 +58,8 @@ export type ParsedEvent =
   | { ok: false; reason: 'invalid_schema' | 'unsupported_type' };
 
 /**
- * Kiểm một event thô: không phải object hoặc `type` không phải chuỗi → `invalid_schema`; `type` là chuỗi nhưng không thuộc
- * {@link EVENT_TYPES} → `unsupported_type`; còn lại sai định dạng → `invalid_schema`. `car_detail_view` bắt buộc có `carModelId`.
+ * Kiểm event thô: không phải object hoặc `type` không phải chuỗi → `invalid_schema`; `type` không thuộc {@link EVENT_TYPES} → `unsupported_type`.
+ * `car_detail_view` bắt buộc có `carModelId`.
  */
 export function parseEvent(raw: unknown): ParsedEvent {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {

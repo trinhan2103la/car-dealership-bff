@@ -1,15 +1,7 @@
-// Chuẩn bị ảnh cho seed Demo_Data catalog của Core (Ngày 92).
-//
-// Dùng (từ gốc repo BFF):  pnpm build ; node scripts/prepare-seed-images.mjs [--placeholders] [đường-dẫn-seed-demo]
-//   đường-dẫn-seed-demo mặc định: ../car-dealership-core/seed/demo
-//
-// Với mỗi ảnh khai báo trong catalog.json:
-//   - Có ảnh gốc seed/demo/source-images/{file}.(jpg|jpeg|png|webp): xử lý ảnh đó. manifest.json PHẢI có mục với
-//     source + license (ảnh CC trên Wikimedia Commons hoặc ảnh tự chụp), thiếu thì script dừng.
-//   - Không có ảnh gốc và có --placeholders: vẽ ảnh minh họa (tự tạo, CC0) và ghi mục manifest tương ứng.
-//   - Không có ảnh gốc, không có --placeholders: dừng, báo tên file.
-// Ảnh đi qua ĐÚNG ImageProcessor của BFF (bỏ EXIF, resize, WebP), xuất images/{file}-{sm|md|lg}.webp.
-// Seed .NET nhờ vậy không cần thư viện xử lý ảnh.
+// Chuẩn bị ảnh cho seed Demo_Data catalog của Core, qua đúng ImageProcessor của BFF (bỏ EXIF, resize, WebP) → images/{file}-{sm|md|lg}.webp.
+// Dùng (từ gốc repo BFF): pnpm build ; node scripts/prepare-seed-images.mjs [--placeholders] [đường-dẫn-seed-demo]  (mặc định ../car-dealership-core/seed/demo)
+// Mỗi ảnh trong catalog.json: có ảnh gốc ở source-images/ thì xử lý (manifest.json phải có source + license, thiếu thì dừng);
+// không có thì --placeholders vẽ ảnh minh họa CC0, không có cờ thì dừng và báo tên file.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
